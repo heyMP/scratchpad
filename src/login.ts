@@ -1,10 +1,10 @@
-import playwright from 'playwright';
 import type { BrowserContext } from 'playwright';
 import util from 'node:util';
 import { readFile } from 'node:fs/promises';
 import { stdin } from 'node:process';
 import { cancel, isCancel, select } from '@clack/prompts';
 import type { Config } from './config.js';
+import { launchBrowserWithRecovery } from './launchBrowser.js';
 import {
   confirmAction,
   ensureSessionsDir,
@@ -35,7 +35,7 @@ export async function login(config: Config) {
     }
   }
 
-  const browser = await playwright['chromium'].launch({
+  const browser = await launchBrowserWithRecovery({
     headless: false,
     args: config.devtools ? ['--auto-open-devtools-for-tabs'] : [],
   });
