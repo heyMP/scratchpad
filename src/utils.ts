@@ -1,5 +1,5 @@
 import { stat, readdir, mkdir } from 'node:fs/promises';
-import { readdirSync, existsSync } from 'node:fs';
+import { accessSync, constants, readdirSync, statSync } from 'node:fs';
 import path, { join } from 'node:path';
 import net from 'node:net';
 import os from 'node:os';
@@ -383,27 +383,43 @@ export type ChromiumBuild = { build: number; executablePath: string };
 
 /**
  * Scans the Playwright browser cache for existing Chromium installations.
- * Works cross-platform by splitting the expected path on `path.sep` and
- * finding the `chromium-NNNN` segment.
+ * Checks both the expected executable layout and older Chromium archives.
  */
 export function findExistingChromiumBuilds(expectedExecPath: string): ChromiumBuild[] {
-  const segments = expectedExecPath.split(path.sep);
-  const chromiumIdx = segments.findIndex(s => /^chromium-\d+$/.test(s));
-  if (chromiumIdx === -1) return [];
+  let buildDir = path.dirname(expectedExecPath);
+  while (!/^chromium-\d+$/.test(path.basename(buildDir))) {
+    const parent = path.dirname(buildDir);
+    if (parent === buildDir) return [];
+    buildDir = parent;
+  }
 
-  const cacheDir = segments.slice(0, chromiumIdx).join(path.sep);
-  const relTail = segments.slice(chromiumIdx + 1).join(path.sep);
+  const cacheDir = path.dirname(buildDir);
+  const relativePaths = [path.relative(buildDir, expectedExecPath)];
+  const legacyPaths: Partial<Record<NodeJS.Platform, string>> = {
+    darwin: 'chrome-mac/Chromium.app/Contents/MacOS/Chromium',
+    linux: 'chrome-linux/chrome',
+    win32: 'chrome-win/chrome.exe',
+  };
+  const legacyPath = legacyPaths[process.platform];
+  if (legacyPath) relativePaths.push(legacyPath);
 
   try {
-    return readdirSync(cacheDir, { withFileTypes: true })
-      .filter(d => d.isDirectory() && /^chromium-\d+$/.test(d.name))
-      .map(d => {
-        const build = Number.parseInt(d.name.replace('chromium-', ''), 10);
-        const executablePath = join(cacheDir, d.name, relTail);
-        return { build, executablePath };
-      })
-      .filter(b => existsSync(b.executablePath))
-      .sort((a, b) => b.build - a.build);
+    const builds: ChromiumBuild[] = [];
+    for (const entry of readdirSync(cacheDir, { withFileTypes: true })) {
+      if (!entry.isDirectory() || !/^chromium-\d+$/.test(entry.name)) continue;
+      for (const relativePath of relativePaths) {
+        const executablePath = join(cacheDir, entry.name, relativePath);
+        try {
+          if (!statSync(executablePath).isFile()) continue;
+          accessSync(executablePath, constants.X_OK);
+        } catch {
+          continue;
+        }
+        builds.push({ build: Number(entry.name.slice('chromium-'.length)), executablePath });
+        break;
+      }
+    }
+    return builds.sort((a, b) => b.build - a.build);
   } catch {
     return [];
   }

@@ -89,6 +89,8 @@ This replaces manually setting `--remote-debugging-port` and `--remote-allow-ori
 
 ### Launch Options
 
+Scratchpad tries installed Google Chrome first. If Chrome is missing or unsupported, Scratchpad tries Playwright Chromium. Set an explicit channel or executable path to require a specific browser.
+
 The `launchOptions` field passes options directly through to Playwright's [`chromium.launch()`](https://playwright.dev/docs/api/class-browsertype#browser-type-launch). This is useful for setting custom browser args, slow motion, or any other Playwright launch option without scratchpad needing to expose each one individually.
 
 ```js
