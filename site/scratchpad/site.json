@@ -1,0 +1,239 @@
+{
+    "id": "983979cc-8462-4462-8eae-af7195199d07",
+    "title": "Scratchpad",
+    "author": "",
+    "description": "Run local JavaScript and TypeScript snippets in a Playwright browser.",
+    "license": "by-sa",
+    "metadata": {
+        "author": {},
+        "site": {
+            "name": "scratchpad",
+            "logo": "assets/future-traveler.png",
+            "settings": {
+                "lang": "en-US",
+                "publishPagesOn": true,
+                "canonical": true,
+                "pathauto": true
+            },
+            "created": 1797686069,
+            "updated": 1797967572,
+            "git": {
+                "vendor": "github",
+                "branch": "gh-pages"
+            }
+        },
+        "theme": {
+            "element": "scratchpad-theme",
+            "path": "./custom/build/custom.es6.js",
+            "name": "ScratchpadTheme",
+            "variables": {
+                "icon": "icons:record-voice-over",
+                "hexCode": "#3f51b5",
+                "cssVariable": "--simple-colors-default-theme-light-blue-7"
+            }
+        },
+        "node": {
+            "fields": {}
+        },
+        "platform": {
+            "audience": "expert",
+            "features": {},
+            "allowedBlocks": []
+        }
+    },
+    "items": [
+        {
+            "id": "item-home-default-starter",
+            "indent": 0,
+            "location": "pages/item-home-default-starter/index.html",
+            "slug": "home",
+            "order": 0,
+            "parent": null,
+            "title": "Home",
+            "description": "      A front-end dev’s best friend.    A browser REPL for your IDE. Write JavaScript or TypeScript, hit save, and see what your snippet finds on the live page.    Take your Chrome snippets with you. ",
+            "metadata": {
+                "published": true,
+                "hideInMenu": false,
+                "created": 1797686068,
+                "updated": 1797967572,
+                "overridePathauto": false,
+                "locked": false,
+                "readtime": 2,
+                "videos": [],
+                "images": [],
+                "files": []
+            }
+        },
+        {
+            "id": "item-47f4a67e-16c2-42e9-991a-99e1faec4fc5",
+            "indent": 0,
+            "location": "pages/item-47f4a67e-16c2-42e9-991a-99e1faec4fc5/index.html",
+            "slug": "installation",
+            "order": 1,
+            "parent": null,
+            "title": "Installation",
+            "description": "",
+            "metadata": {
+                "created": 1797786088,
+                "updated": 1797786088,
+                "images": [],
+                "videos": []
+            }
+        },
+        {
+            "id": "item-3d540191-f922-472d-b1ac-c4383148481c",
+            "indent": 0,
+            "location": "pages/item-3d540191-f922-472d-b1ac-c4383148481c/index.html",
+            "slug": "quick-start",
+            "order": 2,
+            "parent": null,
+            "title": "Quick start",
+            "description": "New to Scratchpad? Follow the installation guide to set up the CLI and browser. Then open a terminal in the directory where you want to save your first snippet.Create a TypeScript snippetSave these tw",
+            "metadata": {
+                "created": 1797686079,
+                "updated": 1797965450,
+                "images": [],
+                "videos": [],
+                "overridePathauto": false,
+                "published": true,
+                "hideInMenu": false,
+                "locked": false,
+                "readtime": 1,
+                "files": []
+            }
+        },
+        {
+            "id": "item-ac548920-8d24-4033-8c6c-44adb2f122c2",
+            "indent": 0,
+            "location": "pages/item-ac548920-8d24-4033-8c6c-44adb2f122c2/index.html",
+            "slug": "cli-reference",
+            "order": 3,
+            "parent": null,
+            "title": "CLI reference",
+            "description": "Run npx @heymp/scratchpad@next --help to list commands. Add --help after a command to see its options.runExecute a local JavaScript or TypeScript file. Open DevTools to inspect the DOM alongside your ",
+            "metadata": {
+                "created": 1797686079,
+                "updated": 1797964453,
+                "images": [],
+                "videos": [],
+                "overridePathauto": false,
+                "published": true,
+                "hideInMenu": false,
+                "locked": false,
+                "readtime": 1,
+                "files": []
+            }
+        },
+        {
+            "id": "item-e5bf34b3-b9b1-4b6f-8460-3ec4af014ec5",
+            "indent": 0,
+            "location": "pages/item-e5bf34b3-b9b1-4b6f-8460-3ec4af014ec5/index.html",
+            "slug": "configuration",
+            "order": 4,
+            "parent": null,
+            "title": "Configuration",
+            "description": "Use a configuration file for the settings you repeat across snippets, such as the starting URL, browser window, or saved session. Pass a CLI flag when you want to change one of those settings for a si",
+            "metadata": {
+                "created": 1797686079,
+                "updated": 1797962017,
+                "images": [],
+                "videos": [],
+                "overridePathauto": false,
+                "published": true,
+                "hideInMenu": false,
+                "locked": false,
+                "readtime": 5,
+                "files": []
+            }
+        },
+        {
+            "id": "item-15530639-082c-4eb7-9839-089ea0dabcb7",
+            "indent": 0,
+            "location": "pages/item-15530639-082c-4eb7-9839-089ea0dabcb7/index.html",
+            "slug": "browser-sessions",
+            "order": 5,
+            "parent": null,
+            "title": "Browser sessions",
+            "description": "When a snippet depends on being signed in, save browser state once and reuse it on later runs.Capture a session  Terminal  npx @heymp/scratchpad@next session login --name workIn the browser that opens",
+            "metadata": {
+                "created": 1797686080,
+                "updated": 1797961996,
+                "images": [],
+                "videos": [],
+                "overridePathauto": false,
+                "published": true,
+                "hideInMenu": false,
+                "locked": false,
+                "readtime": 2,
+                "files": []
+            }
+        },
+        {
+            "id": "item-578152ba-5f57-4733-a14e-bb284061254c",
+            "indent": 0,
+            "location": "pages/item-578152ba-5f57-4733-a14e-bb284061254c/index.html",
+            "slug": "playwright-capabilities",
+            "order": 6,
+            "parent": null,
+            "title": "Playwright capabilities",
+            "description": "The playwright callback in scratchpad.config.js runs before Scratchpad opens the starting URL. Use it to intercept a request and control what the browser receives.Preview local changes against product",
+            "metadata": {
+                "created": 1797689155,
+                "updated": 1797965789,
+                "images": [],
+                "videos": [],
+                "overridePathauto": false,
+                "published": true,
+                "hideInMenu": false,
+                "locked": false,
+                "readtime": 2,
+                "files": []
+            }
+        },
+        {
+            "id": "item-c13d89c0-6245-4726-bfd5-f93fb5056be6",
+            "indent": 0,
+            "location": "pages/item-c13d89c0-6245-4726-bfd5-f93fb5056be6/index.html",
+            "slug": "built-in-functions",
+            "order": 7,
+            "parent": null,
+            "title": "Built-in functions",
+            "description": "Scratchpad makes these functions available directly inside files you execute with scratchpad run. You can inspect the live page, print results, and save them on your computer without an import or a co",
+            "metadata": {
+                "created": 1797781368,
+                "updated": 1797962017,
+                "images": [],
+                "videos": [],
+                "overridePathauto": false,
+                "published": true,
+                "hideInMenu": false,
+                "locked": false,
+                "readtime": 1,
+                "files": []
+            }
+        },
+        {
+            "id": "item-5a9170dd-ee5a-4c12-ad8f-6a71708525df",
+            "indent": 0,
+            "location": "pages/item-5a9170dd-ee5a-4c12-ad8f-6a71708525df/index.html",
+            "slug": "custom-functions",
+            "order": 8,
+            "parent": null,
+            "title": "Custom functions",
+            "description": "Scratchpad snippets can already use Built-in functions such as log() and readFile() directly. Use a custom function when you want to call your own Node.js logic from a snippet.Suppose you want to comp",
+            "metadata": {
+                "created": 1797956689,
+                "updated": 1797962015,
+                "images": [],
+                "videos": [],
+                "overridePathauto": false,
+                "published": true,
+                "hideInMenu": false,
+                "locked": false,
+                "readtime": 1,
+                "files": []
+            }
+        }
+    ],
+    "location": "/_sites/scratchpad/index.html"
+}

@@ -1,0 +1,82 @@
+<p>When a snippet depends on being signed in, save browser state once and reuse it on later runs.</p>
+<h2>Capture a session</h2><figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next session login --name work</code></pre>
+</figure>
+<p>In the browser that opens, navigate to your application and sign in. Close the browser to save the session.</p>
+<h2>Run with saved state</h2>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next run ./heading.js --session work --url https://github.com/dashboard</code></pre>
+</figure>
+<p>This command runs the <code>heading.js</code> snippet from the <a href="quick-start">Quick start</a> using the saved <code>work</code> session. Replace the example URL with the dashboard or other page you signed in to.</p>
+
+<h3>Set the session in your configuration</h3>
+<p>To reuse the session on every run, put these settings in <code>scratchpad.config.js</code> in the directory where you run Scratchpad.</p>
+<figure class="sp-example">
+  <figcaption>scratchpad.config.js</figcaption>
+  <code-sample type="javascript"><template preserve-content="">
+export default {
+  url: 'https://github.com/dashboard',
+  session: 'work',
+}</template></code-sample>
+</figure>
+<p>Run the same snippet from that directory. Scratchpad reads the session name and URL from the configuration.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next run ./heading.js</code></pre>
+</figure>
+<p>With either command, Scratchpad opens the dashboard using the saved session. Look for your dashboard’s heading in the terminal. If the app sends you back to its sign-in page, capture the <code>work</code> session again and retry.</p>
+
+<h2>Choose a saved session interactively</h2>
+<p>In an interactive terminal, pass <code>--session</code> without a name to open the picker. Use the arrow keys to highlight a saved session and press Enter. The browser opens after you choose.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next run ./heading.js --url https://github.com/dashboard --headless false --session</code></pre>
+</figure>
+<figure class="sp-example">
+  <figcaption>Example session picker</figcaption>
+  <pre><code>◆  Select a session
+│  ● work (saved Dec 22, 2026)
+│  ○ staging
+└</code></pre>
+</figure>
+
+<h3>Save the current browser state under a new name</h3>
+<p>Make any changes you want to save in the open browser, such as signing in again. With the browser still open, switch to the terminal and press <kbd>s</kbd> when you see <samp>Press 's' to save session</samp>. Select <strong>Create new session</strong>, type a name, and press Enter.</p>
+<figure class="sp-example">
+  <figcaption>Example save prompt</figcaption>
+  <pre><code>◆  Save session
+│  ● Create new session
+│  ○ work
+│  ○ staging
+└
+
+◆  Session name
+│  work-refreshed
+└
+👻 Session saved as "work-refreshed"</code></pre>
+</figure>
+
+<h3>Update an existing session</h3>
+<p>To replace saved state, press <kbd>s</kbd> while the browser is open, choose the existing session in <strong>Save session</strong>, and confirm the overwrite.</p>
+<figure class="sp-example">
+  <figcaption>Example overwrite prompt</figcaption>
+  <pre><code>◆  Save session
+│  ○ Create new session
+│  ● work (saved Dec 22, 2026)
+│  ○ staging
+└
+
+◆  Overwrite session "work"?
+│  ● Yes / ○ No
+└
+👻 Session saved as "work"</code></pre>
+</figure>
+
+<h2>Manage your sessions</h2><figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next session list
+npx @heymp/scratchpad@next session rename work staging
+npx @heymp/scratchpad@next session delete staging</code></pre>
+</figure>

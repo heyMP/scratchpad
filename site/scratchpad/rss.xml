@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Scratchpad</title>
+    <link>/scratchpad/</link>
+    <description>Run local JavaScript and TypeScript snippets in a Playwright browser.</description>
+    <copyright>Copyright (C) 2026 /scratchpad</copyright>
+    <language>en-US</language>
+    <lastBuildDate>Tue, 22 Dec 2026 19:26:12 GMT</lastBuildDate>
+    <generator>HAXcms</generator>
+    <atom:link href="/scratchpad/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Home</title>
+      <link>/scratchpad/home</link>
+      <description>A front-end dev’s best friend. A browser REPL for your IDE. Write JavaScript or TypeScript, hit save, and see what your snippet finds on the live page. Take your Chrome snippets with you. Keep them in your repo and share them with your team. Run your first snippet Choose a snippet Scrape titles Inspect a link Save to disk Log over time Reuse a session Scrape this page’s guide titles guides.js const guides = document.querySelectorAll( &apos;.sp-cards h3&apos; ); for ( const guide of guides) { log(guide....</description>
+      <guid>/scratchpad/home</guid>
+      <pubDate>Sat, 19 Dec 2026 13:14:28 GMT</pubDate>
+    </item>
+    <item>
+      <title>Quick start</title>
+      <link>/scratchpad/quick-start</link>
+      <description>New to Scratchpad? Follow the installation guide to set up the CLI and browser. Then open a terminal in the directory where you want to save your first snippet. Create a TypeScript snippet Save these two lines as heading.ts . heading.ts const heading = document.querySelector&amp;lt;HTMLHeadingElement&amp;gt;(&apos;h1&apos;); log(heading?.textContent?.replace(/\s+/g, &apos; &apos;).trim()); Run it on a page Terminal npx @heymp/scratchpad@next run ./heading.ts --url https://github.com Scratchpad opens GitHub and prints th...</description>
+      <guid>/scratchpad/quick-start</guid>
+      <pubDate>Sat, 19 Dec 2026 13:14:39 GMT</pubDate>
+    </item>
+    <item>
+      <title>CLI reference</title>
+      <link>/scratchpad/cli-reference</link>
+      <description>Run npx @heymp/scratchpad@next --help to list commands. Add --help after a command to see its options. run Execute a local JavaScript or TypeScript file. Open DevTools to inspect the DOM alongside your snippet. Terminal npx @heymp/scratchpad@next run ./heading.js --url https://github.com --devtools --headless runs without a visible window. --ts-write writes the compiled JavaScript beside a TypeScript file. --debug-port 9333 enables remote debugging on a chosen port. --session work restores a ...</description>
+      <guid>/scratchpad/cli-reference</guid>
+      <pubDate>Sat, 19 Dec 2026 13:14:39 GMT</pubDate>
+    </item>
+    <item>
+      <title>Configuration</title>
+      <link>/scratchpad/configuration</link>
+      <description>Use a configuration file for the settings you repeat across snippets, such as the starting URL, browser window, or saved session. Pass a CLI flag when you want to change one of those settings for a single run. Create a configuration file Put scratchpad.config.js or scratchpad.config.ts in the directory where you start Scratchpad. It looks in the current working directory even if the snippet lives in a subdirectory. If both files exist, Scratchpad loads the JavaScript file first. Export the se...</description>
+      <guid>/scratchpad/configuration</guid>
+      <pubDate>Sat, 19 Dec 2026 13:14:39 GMT</pubDate>
+    </item>
+    <item>
+      <title>Browser sessions</title>
+      <link>/scratchpad/browser-sessions</link>
+      <description>When a snippet depends on being signed in, save browser state once and reuse it on later runs. Capture a session Terminal npx @heymp/scratchpad@next session login --name work In the browser that opens, navigate to your application and sign in. Close the browser to save the session. Run with saved state Terminal npx @heymp/scratchpad@next run ./heading.js --session work --url https://github.com/dashboard This command runs the heading.js snippet from the Quick start using the saved work session...</description>
+      <guid>/scratchpad/browser-sessions</guid>
+      <pubDate>Sat, 19 Dec 2026 13:14:40 GMT</pubDate>
+    </item>
+    <item>
+      <title>Playwright capabilities</title>
+      <link>/scratchpad/playwright-capabilities</link>
+      <description>The playwright callback in scratchpad.config.js runs before Scratchpad opens the starting URL. Use it to intercept a request and control what the browser receives. Preview local changes against production Use rerouteUrl to try a local stylesheet in the context of a production page. People visiting the site still get the deployed stylesheet. Only the Scratchpad browser receives your local copy. Choose the asset to replace Open https://github.com/features in Chrome DevTools, select Network , an...</description>
+      <guid>/scratchpad/playwright-capabilities</guid>
+      <pubDate>Sat, 19 Dec 2026 14:05:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>Built-in functions</title>
+      <link>/scratchpad/built-in-functions</link>
+      <description>Scratchpad makes these functions available directly inside files you execute with scratchpad run . You can inspect the live page, print results, and save them on your computer without an import or a configuration file. Console output log(...values) prints in both the Scratchpad terminal and the browser console. Try log(document.title, location.href) to see which page your snippet is inspecting. clear() clears both consoles. Put await clear() at the start of a snippet when you want fresh outpu...</description>
+      <guid>/scratchpad/built-in-functions</guid>
+      <pubDate>Sun, 20 Dec 2026 15:42:48 GMT</pubDate>
+    </item>
+    <item>
+      <title>Installation</title>
+      <link>/scratchpad/installation</link>
+      <description>To try Scratchpad, use npx from the folder containing your snippets. To share Scratchpad with a project or import its helpers in a config file, install it as a development dependency. Check Node.js and npm Use Node.js 20.19 or newer with npm. If either command below is missing, install Node.js , open a new terminal, and check again. Terminal node --version npm --version Try Scratchpad with npx Run the following command in your terminal. The next tag selects Scratchpad’s development release. I...</description>
+      <guid>/scratchpad/installation</guid>
+      <pubDate>Sun, 20 Dec 2026 17:01:28 GMT</pubDate>
+    </item>
+    <item>
+      <title>Custom functions</title>
+      <link>/scratchpad/custom-functions</link>
+      <description>Scratchpad snippets can already use Built-in functions such as log() and readFile() directly. Use a custom function when you want to call your own Node.js logic from a snippet. Suppose you want to compare a page heading with a local JSON fixture. Define a Node.js function that reads the fixture, then use Playwright’s context.exposeFunction to give the browser a name for it. The file read runs in Node.js. Your snippet calls the function on window and awaits its result. Define and expose the fu...</description>
+      <guid>/scratchpad/custom-functions</guid>
+      <pubDate>Tue, 22 Dec 2026 16:24:49 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

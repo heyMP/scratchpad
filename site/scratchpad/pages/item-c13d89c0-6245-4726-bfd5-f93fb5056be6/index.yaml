@@ -1,0 +1,20 @@
+id: item-c13d89c0-6245-4726-bfd5-f93fb5056be6
+indent: 0
+location: pages/item-c13d89c0-6245-4726-bfd5-f93fb5056be6/index.yaml
+slug: built-in-functions
+order: 7
+parent: null
+title: Built-in functions
+description: "Scratchpad makes these functions available directly inside files you execute with scratchpad run. You can inspect the live page, print results, and save them on your computer without an import or a co"
+metadata:
+  created: 1797781368
+  updated: 1797962017
+  images: []
+  videos: []
+  overridePathauto: false
+  published: true
+  hideInMenu: false
+  locked: false
+  readtime: 1
+  files: []
+content: "<p>Scratchpad makes these functions available directly inside files you execute with <code>scratchpad run</code>. You can inspect the live page, print results, and save them on your computer without an import or a configuration file.</p>\n<h2>Console output</h2>\n<ul>\n  <li><code>log(...values)</code> prints in both the Scratchpad terminal and the browser console. Try <code>log(document.title, location.href)</code> to see which page your snippet is inspecting.</li>\n  <li><code>clear()</code> clears both consoles. Put <code>await clear()</code> at the start of a snippet when you want fresh output after each save.</li>\n  <li><code>nodelog(...values)</code> sends values directly to the Node.js terminal. For example, <code>await nodelog('Finished reading the page')</code> prints a terminal-only progress message.</li>\n</ul>\n<h2>Local files</h2>\n<p>Use paths relative to the directory where you started Scratchpad. These operations return promises. Use <code>await</code> when your next step depends on the result.</p>\n<ul>\n  <li><code>writeFile(path, data)</code> creates a file or replaces its contents. Use <code>JSON.stringify(value)</code> to save an object as JSON.</li>\n  <li><code>appendFile(path, data)</code> adds data to the end of a file, creating it if needed. Include a newline when you want each entry on its own line.</li>\n  <li><code>readFile(path, 'utf8')</code> reads a local file as text. For a JSON file, pass the returned string to <code>JSON.parse</code>.</li>\n</ul>\n<h2>Save a page summary</h2>\n<p>Run this example in a working directory where Scratchpad can create <code>page-summary.txt</code>. Each run replaces that file with the current page title, appends the URL, then reads the result back into both consoles.</p>\n<figure class=\"sp-example\">\n  <figcaption>page-summary.js</figcaption>\n  <code-sample type=\"javascript\"><template preserve-content=\"\">\nawait clear();\nconst path = 'page-summary.txt';\nawait writeFile(path, document.title + '\\n');\nawait appendFile(path, location.href + '\\n');\nlog(await readFile(path, 'utf8'));</template></code-sample>\n</figure>\n<figure class=\"sp-example\">\n  <figcaption>Terminal</figcaption>\n  <pre><code>npx @heymp/scratchpad@next run ./page-summary.js --url https://github.com</code></pre>\n</figure>\n<p>To make another Node.js operation available in your snippet, see <a href=\"custom-functions\">Call a custom Node.js function from a browser snippet</a>.</p>\n"

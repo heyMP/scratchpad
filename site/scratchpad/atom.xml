@@ -1,0 +1,662 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Scratchpad</title>
+  <link href="/scratchpad/" rel="self" />
+  <subtitle>Run local JavaScript and TypeScript snippets in a Playwright browser.</subtitle>
+  <updated>2026-12-22T19:26:12.000Z</updated>
+  <author>
+      <name></name>
+  </author>
+  <id>/scratchpad/</id>
+  <entry>
+    <title>Home</title>
+    <id>item-home-default-starter</id>
+    <updated>2026-12-22T19:26:12.000Z</updated>
+    <published>2026-12-19T13:14:28.000Z</published>
+    <summary>      A front-end dev’s best friend.    A browser REPL for your IDE. Write JavaScript or TypeScript, hit save, and see what your snippet finds on the live page.    Take your Chrome snippets with you. </summary>
+    <link href="/scratchpad/home"/>
+    
+    <content type="html">
+      <![CDATA[ <section class="sp-hero">
+  <div class="sp-intro">
+    <h1>A front-end dev’s <em>best friend.</em></h1>
+    <p class="sp-lead">A browser REPL for your IDE. Write JavaScript or TypeScript, hit save, and see what your snippet finds on the live page.</p>
+    <p>Take your Chrome snippets with you. Keep them in your repo and share them with your team.</p>
+    <a class="sp-action" href="quick-start">Run your first snippet</a>
+  </div>
+  <div class="sp-transcript">
+    <fieldset class="sp-switcher">
+      <legend>Choose a snippet</legend>
+      <label><input type="radio" name="sp-snippet" value="scrape" checked=""> <span>Scrape titles</span></label>
+      <label><input type="radio" name="sp-snippet" value="inspect"> <span>Inspect a link</span></label>
+      <label><input type="radio" name="sp-snippet" value="export"> <span>Save to disk</span></label>
+      <label><input type="radio" name="sp-snippet" value="timer"> <span>Log over time</span></label>
+      <label><input type="radio" name="sp-snippet" value="session"> <span>Reuse a session</span></label>
+    </fieldset>
+    <div class="sp-panels">
+      <section class="sp-panel sp-scrape">
+    <h2>Scrape this page’s guide titles</h2>
+    <figure class="sp-example">
+      <figcaption>guides.js</figcaption>
+      <pre tabindex="0"><code><span class="sp-keyword">const</span> guides = document.querySelectorAll(
+  <span class="sp-string">'.sp-cards h3'</span>
+);
+<span class="sp-keyword">for</span> (<span class="sp-keyword">const</span> guide <span class="sp-keyword">of</span> guides) {
+  log(guide.textContent.trim());
+}</code></pre>
+    </figure>
+    <figure class="sp-example sp-output">
+      <figcaption>Terminal output</figcaption>
+      <pre><code>Installation
+CLI reference
+Built-in functions
+Configuration
+Playwright capabilities
+Browser sessions</code></pre>
+    </figure>
+      </section>
+      <section class="sp-panel sp-inspect">
+        <h2>Inspect the quick-start link with TypeScript</h2>
+        <figure class="sp-example">
+          <figcaption>inspect.ts</figcaption>
+          <pre tabindex="0"><code><span class="sp-keyword">const</span> link =
+  document.querySelector&lt;HTMLAnchorElement&gt;(
+    <span class="sp-string">'.sp-action'</span>
+  );
+log(link?.getAttribute(<span class="sp-string">'href'</span>));</code></pre>
+        </figure>
+        <figure class="sp-example sp-output">
+          <figcaption>Terminal output</figcaption>
+          <pre><code>quick-start</code></pre>
+        </figure>
+      </section>
+      <section class="sp-panel sp-export">
+        <h2>Save the page headline to a local file</h2>
+        <figure class="sp-example">
+          <figcaption>headline.js</figcaption>
+          <pre tabindex="0"><code><span class="sp-keyword">const</span> headline =
+  document.querySelector(<span class="sp-string">'.sp-intro h1'</span>);
+<span class="sp-keyword">await</span> writeFile(
+  <span class="sp-string">'headline.txt'</span>, headline.textContent.trim()
+);
+log(<span class="sp-keyword">await</span> readFile(<span class="sp-string">'headline.txt'</span>, <span class="sp-string">'utf8'</span>));</code></pre>
+        </figure>
+        <figure class="sp-example sp-output">
+          <figcaption>Terminal output</figcaption>
+          <pre><code>A front-end dev’s best friend.</code></pre>
+        </figure>
+      </section>
+      <section class="sp-panel sp-timer">
+        <h2>Log a countdown with setTimeout</h2>
+        <figure class="sp-example">
+          <figcaption>countdown.js</figcaption>
+          <pre tabindex="0"><code>log(<span class="sp-string">'Ready'</span>);
+setTimeout(() =&gt; log(<span class="sp-string">'Set'</span>), 1000);
+setTimeout(() =&gt; log(<span class="sp-string">'Go!'</span>), 2000);</code></pre>
+        </figure>
+        <figure class="sp-example sp-output">
+          <figcaption>Live terminal output</figcaption>
+          <pre><code role="log" aria-live="polite"></code></pre>
+        </figure>
+      </section>
+      <section class="sp-panel sp-session">
+        <h2>Read a repository’s star count</h2>
+        <figure class="sp-example">
+          <figcaption>Terminal · save a session named work</figcaption>
+          <pre tabindex="0"><code>npx @heymp/scratchpad@next session login --name work
+<span class="sp-string"># Sign in to GitHub in the browser, then close the tab.</span></code></pre>
+        </figure>
+        <figure class="sp-example">
+          <figcaption>stars.js</figcaption>
+          <pre tabindex="0"><code><span class="sp-keyword">const</span> star = <span class="sp-string">'[data-telemetry-action="repo.header.toggle_star"]'</span>;
+<span class="sp-keyword">const</span> count = <span class="sp-string">'[data-component="CounterLabel"]'</span>;
+<span class="sp-keyword">const</span> stars = document.querySelector(`${star} ${count}`);
+log(`This repo has ${stars.textContent.trim()} ⭐`);</code></pre>
+        </figure>
+        <figure class="sp-example">
+          <figcaption>Terminal · reuse the saved session</figcaption>
+          <pre tabindex="0"><code>npx @heymp/scratchpad@next run ./stars.js \
+  --session work \
+  --url https://github.com/heyMP/scratchpad</code></pre>
+        </figure>
+        <figure class="sp-example sp-output">
+          <figcaption>Example terminal output</figcaption>
+          <pre><code>This repo has 3 ⭐</code></pre>
+        </figure>
+      </section>
+    </div>
+  </div>
+</section>
+<section class="sp-guides">
+  <h2>More snippets to try</h2>
+  <div class="sp-recipes">
+    <div><h3>Find images missing alt text</h3>
+      <p>Use a typed DOM query to print the image URLs from the page you’re inspecting.</p>
+      <figure class="sp-example"><figcaption>check-images.ts</figcaption><pre tabindex="0"><code><span class="sp-keyword">const</span> images =
+  document.querySelectorAll&lt;HTMLImageElement&gt;(
+    <span class="sp-string">'img:not([alt])'</span>
+  );
+<span class="sp-keyword">for</span> (<span class="sp-keyword">const</span> image <span class="sp-keyword">of</span> images) {
+  log(image.currentSrc || image.src);
+}</code></pre></figure>
+    </div>
+    <div><h3>Try a local style on a live page</h3>
+      <p>Edit a stylesheet in your IDE. Run this snippet to apply it in your Scratchpad browser.</p>
+      <figure class="sp-example"><figcaption>preview.js</figcaption><pre tabindex="0"><code><span class="sp-keyword">const</span> css = <span class="sp-keyword">await</span> readFile(
+  <span class="sp-string">'./preview.css'</span>, <span class="sp-string">'utf8'</span>
+);
+<span class="sp-keyword">const</span> style =
+  document.createElement(<span class="sp-string">'style'</span>);
+style.textContent = css;
+document.head.append(style);</code></pre></figure>
+      <a href="playwright-capabilities#preview-local-changes">Replace a deployed stylesheet on request</a>
+    </div>
+  </div>
+</section>
+<section class="sp-guides">
+  <h2>Inside the docs</h2>
+  <div class="sp-cards">
+    <a href="installation"><h3>Installation</h3><p>Get the CLI, set up your browser, and check your installation.</p></a>
+    <a href="cli-reference"><h3>CLI reference</h3><p>Run a file, clone a snippet, or generate a config from your terminal.</p></a>
+    <a href="built-in-functions"><h3>Built-in functions</h3><p>Print values from the browser and read or write local files from a snippet.</p></a>
+    <a href="configuration"><h3>Configuration</h3><p>Set a starting URL, open DevTools, and tune your Playwright browser.</p></a>
+    <a href="playwright-capabilities"><h3>Playwright capabilities</h3><p>Intercept a production request and preview a local change in your browser.</p></a>
+    <a href="browser-sessions"><h3>Browser sessions</h3><p>Save a sign-in and reuse it the next time you run a snippet.</p></a>
+  </div>
+</section>
+ ]]>
+    </content>
+  </entry>
+  <entry>
+    <title>Quick start</title>
+    <id>item-3d540191-f922-472d-b1ac-c4383148481c</id>
+    <updated>2026-12-22T18:50:50.000Z</updated>
+    <published>2026-12-19T13:14:39.000Z</published>
+    <summary>New to Scratchpad? Follow the installation guide to set up the CLI and browser. Then open a terminal in the directory where you want to save your first snippet.Create a TypeScript snippetSave these tw</summary>
+    <link href="/scratchpad/quick-start"/>
+    
+    <content type="html">
+      <![CDATA[ <p>New to Scratchpad? Follow the <a href="installation">installation guide</a> to set up the CLI and browser. Then open a terminal in the directory where you want to save your first snippet.</p>
+<h2>Create a TypeScript snippet</h2><p>Save these two lines as <code>heading.ts</code>.</p>
+<figure class="sp-example">
+  <figcaption>heading.ts</figcaption>
+  <code-sample type="typescript"><template preserve-content="">
+const heading = document.querySelector&lt;HTMLHeadingElement&gt;('h1');
+log(heading?.textContent?.replace(/\s+/g, ' ').trim());</template></code-sample>
+</figure>
+<h2>Run it on a page</h2><figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next run ./heading.ts --url https://github.com</code></pre>
+</figure>
+<p>Scratchpad opens GitHub and prints the page’s main heading in the terminal. The <code>log()</code> helper also sends the value to the browser console.</p>
+<h2>Change the file and save</h2><p>Replace the last line with <code>log(document.location.hostname);</code> and save. Look for <code>github.com</code> in the same terminal. Press Control+C to finish.</p>
+<p>Scratchpad bundles the TypeScript file before execution. Keep it in your project to edit and rerun from your IDE.</p>
+<p><a href="configuration">Save the target URL in project configuration</a></p>
+ ]]>
+    </content>
+  </entry>
+  <entry>
+    <title>CLI reference</title>
+    <id>item-ac548920-8d24-4033-8c6c-44adb2f122c2</id>
+    <updated>2026-12-22T18:34:13.000Z</updated>
+    <published>2026-12-19T13:14:39.000Z</published>
+    <summary>Run npx @heymp/scratchpad@next --help to list commands. Add --help after a command to see its options.runExecute a local JavaScript or TypeScript file. Open DevTools to inspect the DOM alongside your </summary>
+    <link href="/scratchpad/cli-reference"/>
+    
+    <content type="html">
+      <![CDATA[ <p>Run <code>npx @heymp/scratchpad@next --help</code> to list commands. Add <code>--help</code> after a command to see its options.</p>
+<h2>run</h2><p>Execute a local JavaScript or TypeScript file. Open DevTools to inspect the DOM alongside your snippet.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next run ./heading.js --url https://github.com --devtools</code></pre>
+</figure>
+<ul><li><code>--headless</code> runs without a visible window.</li><li><code>--ts-write</code> writes the compiled JavaScript beside a TypeScript file.</li><li><code>--debug-port 9333</code> enables remote debugging on a chosen port.</li><li><code>--session work</code> restores a named browser session.</li></ul>
+<h2>generate</h2><p>Create an example configuration in your current directory.</p><figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next generate config</code></pre>
+</figure>
+<h2>clone</h2>
+<p>Download <a href="https://github.com/">the GitHub homepage</a> and preview a local edit at the same URL.</p>
+<p>Save this <code>scratchpad.config.js</code> in your working directory. Both commands use <code>rerouteDir</code> for the local copy.</p>
+<figure class="sp-example">
+  <figcaption>scratchpad.config.js</figcaption>
+  <code-sample type="javascript"><template preserve-content="">
+export default {
+  url: 'https://github.com/',
+  headless: false,
+  rerouteDir: './preview',
+};</template></code-sample>
+</figure>
+<p>Run <code>clone</code> from the same directory.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next clone https://github.com/</code></pre>
+</figure>
+<p>Open <code>preview/index.html</code>, change the main heading to <code>My local GitHub preview</code>, and save. Then start Scratchpad.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next run</code></pre>
+</figure>
+<p>The Scratchpad browser opens <code>https://github.com/</code> with your edited heading. Save another edit to <code>preview/index.html</code> to see the page reload.</p>
+<h2>session</h2><p>Use <code>login</code>, <code>list</code>, <code>rename</code> and <code>delete</code> to manage saved browser state. <a href="browser-sessions">Follow the session guide</a>.</p>
+ ]]>
+    </content>
+  </entry>
+  <entry>
+    <title>Configuration</title>
+    <id>item-e5bf34b3-b9b1-4b6f-8460-3ec4af014ec5</id>
+    <updated>2026-12-22T17:53:37.000Z</updated>
+    <published>2026-12-19T13:14:39.000Z</published>
+    <summary>Use a configuration file for the settings you repeat across snippets, such as the starting URL, browser window, or saved session. Pass a CLI flag when you want to change one of those settings for a si</summary>
+    <link href="/scratchpad/configuration"/>
+    
+    <content type="html">
+      <![CDATA[ <p>Use a configuration file for the settings you repeat across snippets, such as the starting URL, browser window, or saved session. Pass a CLI flag when you want to change one of those settings for a single run.</p>
+
+<h2 id="config-file">Create a configuration file</h2>
+<p>Put <code>scratchpad.config.js</code> or <code>scratchpad.config.ts</code> in the directory where you start Scratchpad. It looks in the current working directory even if the snippet lives in a subdirectory. If both files exist, Scratchpad loads the JavaScript file first. Export the settings object as the default export.</p>
+<figure class="sp-example">
+  <figcaption>scratchpad.config.js</figcaption>
+  <code-sample type="javascript"><template preserve-content="">
+export default {
+  url: 'https://github.com',
+  devtools: true,
+};</template></code-sample>
+</figure>
+<p>Run <code>npx @heymp/scratchpad@next run ./heading.js</code> from that directory. Scratchpad opens the configured page in a visible browser with DevTools. Restart the command after editing the configuration. Saving the snippet itself reruns it in the existing browser.</p>
+<p>For a starter file, run <code>npx @heymp/scratchpad@next generate config</code>. If Scratchpad is <a href="installation">installed in your project</a>, you can also import <code>defineConfig</code> for editor suggestions when writing your settings.</p>
+
+<h2 id="one-run">Override a setting for one run</h2>
+<p>To try the same snippet on another page, pass <code>--url</code>. To use the configuration above in a headless run, turn DevTools off as well. Enabling DevTools always requests a visible window.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next run ./heading.js --url https://example.org
+npx @heymp/scratchpad@next run ./heading.js --devtools false --headless true</code></pre>
+</figure>
+<p>Omit those flags on the next run to use the file’s settings again. For the complete command syntax, see the <a href="cli-reference">CLI reference</a>.</p>
+
+<h2 id="browser-settings">Choose browser settings</h2>
+<ul>
+  <li><code>url</code> (string) opens the starting page before the snippet executes.</li>
+  <li><code>headless</code> (boolean) controls whether a browser window appears. Set it to <code>false</code> to watch the page without opening DevTools.</li>
+  <li><code>devtools</code> (boolean) opens DevTools automatically. Set it to <code>true</code> while inspecting the DOM or network requests.</li>
+  <li><code>pickBrowser</code> (boolean) opens the browser chooser at launch. Use <code>--pick-browser</code> to make the choice for a single run.</li>
+  <li><code>launchOptions</code> (object) passes options to Playwright’s Chromium launcher. For example, <code>slowMo</code> adds a delay in milliseconds to Playwright actions. A top-level <code>headless</code> setting takes precedence over <code>launchOptions.headless</code>.</li>
+</ul>
+
+<h2 id="typescript">Inspect compiled TypeScript</h2>
+<p>Scratchpad bundles TypeScript snippets before execution. Set <code>tsWrite: true</code> to also write the compiled JavaScript beside the source file. Running <code>./snippets/heading.ts</code> then writes <code>./snippets/heading.js</code>. Choose a filename where generated output can be overwritten.</p>
+<figure class="sp-example">
+  <figcaption>scratchpad.config.ts</figcaption>
+  <code-sample type="javascript"><template preserve-content="">
+import { defineConfig } from '@heymp/scratchpad';
+
+export default defineConfig({
+  url: 'https://github.com',
+  headless: false,
+  tsWrite: true,
+  launchOptions: { slowMo: 100 },
+});</template></code-sample>
+</figure>
+
+<h2 id="session-debug">Reuse a saved browser session</h2>
+<p>If your snippet needs to run on a page that requires sign-in, save a session named <code>work</code> by following <a href="browser-sessions">Browser sessions</a>. Then configure Scratchpad to load that saved browser state each time you run a snippet. Replace the example URL with the page you signed in to.</p>
+<figure class="sp-example">
+  <figcaption>scratchpad.config.js</figcaption>
+  <code-sample type="javascript"><template preserve-content="">
+export default {
+  url: 'https://github.com',
+  session: 'work',
+}</template></code-sample>
+</figure>
+<p>To choose a saved session interactively, set <code>session: true</code>. To use a named session for a single run, pass <code>--session</code> with its name.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next run ./heading.js --session work</code></pre>
+</figure>
+
+<h2 id="attach-debugger">Attach a debugger</h2>
+<p>Enable remote debugging when you want an external debugger to connect to the Chrome or Chromium browser that Scratchpad launches. After starting Scratchpad, look for <code>CDP endpoint:</code> in the terminal for the browser's Chrome DevTools Protocol address.</p>
+<figure class="sp-example">
+  <figcaption>scratchpad.config.js</figcaption>
+  <code-sample type="javascript"><template preserve-content="">
+export default {
+  url: 'https://github.com',
+  debug: true,
+}</template></code-sample>
+</figure>
+<p>With <code>debug: true</code>, Scratchpad looks for an available port starting at 9222. Set a number such as <code>debug: 9333</code> to change the starting port. For a single run, <code>--debug-port</code> enables debugging and overrides both <code>--debug</code> and the configured value.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next run ./heading.js --debug-port 9444</code></pre>
+</figure>
+
+<h2 id="playwright-setup">Customize the browser before the page loads</h2>
+<p>Add an optional <code>async playwright({ page })</code> method to the object you export from <code>scratchpad.config.js</code> when you need to set up the browser before it loads your starting URL. Scratchpad creates the page, waits for your setup method to finish, then opens the URL and runs your snippet.</p>
+<p>This example sets the viewport to 390 by 844 pixels so you can try the page at a narrow width. With <code>headless: false</code>, you can see the result in the browser window.</p>
+<figure class="sp-example">
+  <figcaption>scratchpad.config.js</figcaption>
+  <code-sample type="javascript"><template preserve-content="">
+export default {
+  url: 'https://github.com',
+  headless: false,
+  async playwright({ page }) {
+    await page.setViewportSize({ width: 390, height: 844 })
+  },
+}</template></code-sample>
+</figure>
+<p>Scratchpad passes the method an object with <code>page</code> (the tab your snippet runs in), <code>context</code> (the browser session that owns the tab), and <code>browser</code> (the browser itself). This example only needs <code>page</code>.</p>
+<p id="preview-local-changes">For more examples, see <a href="playwright-capabilities#preview-local-changes">Preview local changes against production</a> or <a href="custom-functions">Call a custom Node.js function from a browser snippet</a>.</p>
+
+<h2 id="local-replacements">Use a directory of local replacements</h2>
+<p>Use <code>rerouteDir</code> to preview local edits to a page or stylesheet at the site’s usual URL. Only the Scratchpad browser receives your edits. Requests without a readable, nonempty local replacement continue to the site.</p>
+
+<h3>Override a stylesheet with a local copy</h3>
+<p>Open <code>https://github.com</code> in Chrome DevTools, select <strong>Network</strong>, and reload. Choose a CSS request and copy its full <strong>Request URL</strong> and filename. GitHub serves stylesheets from <code>github.githubassets.com</code> and their filenames can change.</p>
+<p>Save this configuration in the directory where you’ll run Scratchpad. The <code>preview</code> directory is relative to that directory.</p>
+<figure class="sp-example">
+  <figcaption>scratchpad.config.js</figcaption>
+  <code-sample type="javascript"><template preserve-content="">
+export default {
+  url: 'https://github.com',
+  headless: false,
+  rerouteDir: './preview',
+}</template></code-sample>
+</figure>
+<p>Run these commands from the same directory. The clone command preserves the stylesheet’s URL path. Move the copy directly into <code>preview</code> so Scratchpad can find it by filename, then start Scratchpad. Replace <code>PASTE_STYLESHEET_REQUEST_URL</code> with the copied URL and <code>STYLESHEET_FILENAME.css</code> with its filename. If the URL uses a different directory, adjust the source path in <code>mv</code>.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next clone 'PASTE_STYLESHEET_REQUEST_URL'
+mv preview/assets/STYLESHEET_FILENAME.css preview/
+npx @heymp/scratchpad@next run</code></pre>
+</figure>
+<p>Look for your replacement stylesheet’s path in the terminal. Append this temporary rule to the stylesheet in <code>preview</code> and save. Scratchpad reloads the page, and you should see a purple outline around its body.</p>
+<figure class="sp-example">
+  <figcaption>preview/STYLESHEET_FILENAME.css</figcaption>
+  <code-sample type="css"><template preserve-content="">
+body {
+  outline: 6px solid rebeccapurple;
+}</template></code-sample>
+</figure>
+
+<h3>Match a request to a local file</h3>
+<p>For HTML document requests, keep the URL’s directory structure under <code>preview</code>. For stylesheets and scripts, put the file directly in <code>preview</code> using the last part of the request path.</p>
+<ul>
+  <li>Page <code>/</code> → <code>preview/index.html</code></li>
+  <li>Page <code>/features</code> → <code>preview/features/index.html</code></li>
+  <li>Page <code>/help/faq.html</code> → <code>preview/help/faq.html</code></li>
+  <li>Stylesheet <code>/assets/css/site.css?v=2</code> → <code>preview/site.css</code></li>
+</ul>
+<p>Asset matching ignores the host, directory, and query string. If several requests end in <code>site.css</code>, one <code>preview/site.css</code> can replace all of them. To target one exact URL, use <code>rerouteUrl</code>. See <a href="playwright-capabilities#preview-local-changes">Preview local changes against production</a>.</p>
+ ]]>
+    </content>
+  </entry>
+  <entry>
+    <title>Browser sessions</title>
+    <id>item-15530639-082c-4eb7-9839-089ea0dabcb7</id>
+    <updated>2026-12-22T17:53:16.000Z</updated>
+    <published>2026-12-19T13:14:40.000Z</published>
+    <summary>When a snippet depends on being signed in, save browser state once and reuse it on later runs.Capture a session  Terminal  npx @heymp/scratchpad@next session login --name workIn the browser that opens</summary>
+    <link href="/scratchpad/browser-sessions"/>
+    
+    <content type="html">
+      <![CDATA[ <p>When a snippet depends on being signed in, save browser state once and reuse it on later runs.</p>
+<h2>Capture a session</h2><figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next session login --name work</code></pre>
+</figure>
+<p>In the browser that opens, navigate to your application and sign in. Close the browser to save the session.</p>
+<h2>Run with saved state</h2>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next run ./heading.js --session work --url https://github.com/dashboard</code></pre>
+</figure>
+<p>This command runs the <code>heading.js</code> snippet from the <a href="quick-start">Quick start</a> using the saved <code>work</code> session. Replace the example URL with the dashboard or other page you signed in to.</p>
+
+<h3>Set the session in your configuration</h3>
+<p>To reuse the session on every run, put these settings in <code>scratchpad.config.js</code> in the directory where you run Scratchpad.</p>
+<figure class="sp-example">
+  <figcaption>scratchpad.config.js</figcaption>
+  <code-sample type="javascript"><template preserve-content="">
+export default {
+  url: 'https://github.com/dashboard',
+  session: 'work',
+}</template></code-sample>
+</figure>
+<p>Run the same snippet from that directory. Scratchpad reads the session name and URL from the configuration.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next run ./heading.js</code></pre>
+</figure>
+<p>With either command, Scratchpad opens the dashboard using the saved session. Look for your dashboard’s heading in the terminal. If the app sends you back to its sign-in page, capture the <code>work</code> session again and retry.</p>
+
+<h2>Choose a saved session interactively</h2>
+<p>In an interactive terminal, pass <code>--session</code> without a name to open the picker. Use the arrow keys to highlight a saved session and press Enter. The browser opens after you choose.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next run ./heading.js --url https://github.com/dashboard --headless false --session</code></pre>
+</figure>
+<figure class="sp-example">
+  <figcaption>Example session picker</figcaption>
+  <pre><code>◆  Select a session
+│  ● work (saved Dec 22, 2026)
+│  ○ staging
+└</code></pre>
+</figure>
+
+<h3>Save the current browser state under a new name</h3>
+<p>Make any changes you want to save in the open browser, such as signing in again. With the browser still open, switch to the terminal and press <kbd>s</kbd> when you see <samp>Press 's' to save session</samp>. Select <strong>Create new session</strong>, type a name, and press Enter.</p>
+<figure class="sp-example">
+  <figcaption>Example save prompt</figcaption>
+  <pre><code>◆  Save session
+│  ● Create new session
+│  ○ work
+│  ○ staging
+└
+
+◆  Session name
+│  work-refreshed
+└
+👻 Session saved as "work-refreshed"</code></pre>
+</figure>
+
+<h3>Update an existing session</h3>
+<p>To replace saved state, press <kbd>s</kbd> while the browser is open, choose the existing session in <strong>Save session</strong>, and confirm the overwrite.</p>
+<figure class="sp-example">
+  <figcaption>Example overwrite prompt</figcaption>
+  <pre><code>◆  Save session
+│  ○ Create new session
+│  ● work (saved Dec 22, 2026)
+│  ○ staging
+└
+
+◆  Overwrite session "work"?
+│  ● Yes / ○ No
+└
+👻 Session saved as "work"</code></pre>
+</figure>
+
+<h2>Manage your sessions</h2><figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next session list
+npx @heymp/scratchpad@next session rename work staging
+npx @heymp/scratchpad@next session delete staging</code></pre>
+</figure>
+ ]]>
+    </content>
+  </entry>
+  <entry>
+    <title>Playwright capabilities</title>
+    <id>item-578152ba-5f57-4733-a14e-bb284061254c</id>
+    <updated>2026-12-22T18:56:29.000Z</updated>
+    <published>2026-12-19T14:05:55.000Z</published>
+    <summary>The playwright callback in scratchpad.config.js runs before Scratchpad opens the starting URL. Use it to intercept a request and control what the browser receives.Preview local changes against product</summary>
+    <link href="/scratchpad/playwright-capabilities"/>
+    
+    <content type="html">
+      <![CDATA[ <p>The <code>playwright</code> callback in <code>scratchpad.config.js</code> runs before Scratchpad opens the starting URL. Use it to intercept a request and control what the browser receives.</p>
+<h2 id="preview-local-changes">Preview local changes against production</h2>
+<p>Use <code>rerouteUrl</code> to try a local stylesheet in the context of a production page. People visiting the site still get the deployed stylesheet. Only the Scratchpad browser receives your local copy.</p>
+<h3>Choose the asset to replace</h3>
+<p>Open <code>https://github.com/features</code> in Chrome DevTools, select <strong>Network</strong>, and reload. Select the stylesheet you want to change and copy its full <strong>Request URL</strong>, including any query string. Save a copy of its contents as <code>preview/site.css</code> in your project. Scratchpad serves the entire file, so start with the deployed CSS or your full local build.</p>
+<h3>Map the request to your file</h3>
+<p>In the project directory, run <code>npm install --save-dev @heymp/scratchpad@next</code> so your configuration can import the helper. Add the following to <code>scratchpad.config.js</code>. Replace <code>url</code> with the page you are previewing and <code>target</code> with the stylesheet URL you copied.</p>
+<figure class="sp-example">
+  <figcaption>scratchpad.config.js</figcaption>
+  <code-sample type="javascript"><template preserve-content="">
+import { defineConfig, rerouteUrl } from '@heymp/scratchpad';
+
+export default defineConfig({
+  url: 'https://github.com/features',
+  headless: false,
+  devtools: true,
+  async playwright({ page }) {
+    await rerouteUrl(page, {
+      type: 'path',
+      target: 'https://github.githubassets.com/assets/REPLACE-WITH-STYLESHEET.css',
+      source: './preview/site.css',
+    });
+  },
+});</template></code-sample>
+</figure>
+<h3>Run the preview and verify a change</h3>
+<p>Run <code>npx scratchpad run</code> from the project directory. When the page requests the stylesheet, the terminal prints <code>Reroute url:</code> followed by the target and local path. Append this temporary rule to <code>preview/site.css</code> and save.</p>
+<figure class="sp-example">
+  <figcaption>preview/site.css</figcaption>
+  <code-sample type="css"><template preserve-content="">
+body { outline: 6px solid rebeccapurple; outline-offset: -6px; }</template></code-sample>
+</figure>
+<p>Scratchpad reloads the page when the file changes. Look for the purple outline, then remove the rule and continue editing. If the reroute message is missing, compare <code>target</code> with the actual request in Network. If Scratchpad reports that it could not read the file, check that <code>source</code> points to a nonempty file relative to the directory where you ran the command.</p>
+
+<h2 id="expose-node-functions">Call a custom Node.js function from a browser snippet</h2>
+<p>See <a href="custom-functions">Custom functions</a> for a worked example that reads a local JSON file from a browser snippet. Scratchpad also provides <a href="built-in-functions">Built-in functions</a> for common tasks such as logging and reading local files.</p>
+ ]]>
+    </content>
+  </entry>
+  <entry>
+    <title>Built-in functions</title>
+    <id>item-c13d89c0-6245-4726-bfd5-f93fb5056be6</id>
+    <updated>2026-12-22T17:53:37.000Z</updated>
+    <published>2026-12-20T15:42:48.000Z</published>
+    <summary>Scratchpad makes these functions available directly inside files you execute with scratchpad run. You can inspect the live page, print results, and save them on your computer without an import or a co</summary>
+    <link href="/scratchpad/built-in-functions"/>
+    
+    <content type="html">
+      <![CDATA[ <p>Scratchpad makes these functions available directly inside files you execute with <code>scratchpad run</code>. You can inspect the live page, print results, and save them on your computer without an import or a configuration file.</p>
+<h2>Console output</h2>
+<ul>
+  <li><code>log(...values)</code> prints in both the Scratchpad terminal and the browser console. Try <code>log(document.title, location.href)</code> to see which page your snippet is inspecting.</li>
+  <li><code>clear()</code> clears both consoles. Put <code>await clear()</code> at the start of a snippet when you want fresh output after each save.</li>
+  <li><code>nodelog(...values)</code> sends values directly to the Node.js terminal. For example, <code>await nodelog('Finished reading the page')</code> prints a terminal-only progress message.</li>
+</ul>
+<h2>Local files</h2>
+<p>Use paths relative to the directory where you started Scratchpad. These operations return promises. Use <code>await</code> when your next step depends on the result.</p>
+<ul>
+  <li><code>writeFile(path, data)</code> creates a file or replaces its contents. Use <code>JSON.stringify(value)</code> to save an object as JSON.</li>
+  <li><code>appendFile(path, data)</code> adds data to the end of a file, creating it if needed. Include a newline when you want each entry on its own line.</li>
+  <li><code>readFile(path, 'utf8')</code> reads a local file as text. For a JSON file, pass the returned string to <code>JSON.parse</code>.</li>
+</ul>
+<h2>Save a page summary</h2>
+<p>Run this example in a working directory where Scratchpad can create <code>page-summary.txt</code>. Each run replaces that file with the current page title, appends the URL, then reads the result back into both consoles.</p>
+<figure class="sp-example">
+  <figcaption>page-summary.js</figcaption>
+  <code-sample type="javascript"><template preserve-content="">
+await clear();
+const path = 'page-summary.txt';
+await writeFile(path, document.title + '\n');
+await appendFile(path, location.href + '\n');
+log(await readFile(path, 'utf8'));</template></code-sample>
+</figure>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next run ./page-summary.js --url https://github.com</code></pre>
+</figure>
+<p>To make another Node.js operation available in your snippet, see <a href="custom-functions">Call a custom Node.js function from a browser snippet</a>.</p>
+ ]]>
+    </content>
+  </entry>
+  <entry>
+    <title>Installation</title>
+    <id>item-47f4a67e-16c2-42e9-991a-99e1faec4fc5</id>
+    <updated>2026-12-20T17:01:28.000Z</updated>
+    <published>2026-12-20T17:01:28.000Z</published>
+    <summary></summary>
+    <link href="/scratchpad/installation"/>
+    
+    <content type="html">
+      <![CDATA[ <p>To try Scratchpad, use <code>npx</code> from the folder containing your snippets. To share Scratchpad with a project or import its helpers in a config file, install it as a development dependency.</p>
+<h2>Check Node.js and npm</h2>
+<p>Use Node.js 20.19 or newer with npm. If either command below is missing, <a href="https://nodejs.org/en/download">install Node.js</a>, open a new terminal, and check again.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>node --version
+npm --version</code></pre>
+</figure>
+<h2>Try Scratchpad with npx</h2>
+<p>Run the following command in your terminal. The <code>next</code> tag selects Scratchpad’s development release. If npm asks to install the package, confirm to continue. The printed version confirms the CLI is ready.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next --version</code></pre>
+</figure>
+<h2>Install in a project</h2>
+<p>From the folder containing your <code>package.json</code>, install the package and check the local CLI. If you are starting in an empty folder, run <code>npm init -y</code> first.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npm install --save-dev @heymp/scratchpad@next
+npx scratchpad --version</code></pre>
+</figure>
+<h2>Set up the browser</h2>
+<p>The first time you run a snippet, Scratchpad tries your installed Google Chrome, then looks for Playwright Chromium. If neither is available, accept the download prompt to install the matching Chromium build. For a project installation, you can also download it ahead of time.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx playwright install chromium</code></pre>
+</figure>
+<p><a href="quick-start">Run your first snippet</a> to open a page, read its heading, and see the result in your terminal.</p>
+ ]]>
+    </content>
+  </entry>
+  <entry>
+    <title>Custom functions</title>
+    <id>item-5a9170dd-ee5a-4c12-ad8f-6a71708525df</id>
+    <updated>2026-12-22T17:53:35.000Z</updated>
+    <published>2026-12-22T16:24:49.000Z</published>
+    <summary>Scratchpad snippets can already use Built-in functions such as log() and readFile() directly. Use a custom function when you want to call your own Node.js logic from a snippet.Suppose you want to comp</summary>
+    <link href="/scratchpad/custom-functions"/>
+    
+    <content type="html">
+      <![CDATA[ <p>Scratchpad snippets can already use <a href="built-in-functions">Built-in functions</a> such as <code>log()</code> and <code>readFile()</code> directly. Use a custom function when you want to call your own Node.js logic from a snippet.</p>
+<p>Suppose you want to compare a page heading with a local JSON fixture. Define a Node.js function that reads the fixture, then use Playwright’s <code>context.exposeFunction</code> to give the browser a name for it. The file read runs in Node.js. Your snippet calls the function on <code>window</code> and awaits its result.</p>
+<h2>Define and expose the function</h2>
+<p>Save <code>{"heading":"Software still starts with you"}</code> as <code>expected.json</code> in the directory where you run Scratchpad. If GitHub has updated its homepage, use the heading printed in the <a href="quick-start">Quick start</a>. Add this example to <code>scratchpad.config.js</code>. If you already have a <code>playwright</code> callback, add the registration to that callback.</p>
+<figure class="sp-example">
+  <figcaption>scratchpad.config.js</figcaption>
+  <code-sample type="javascript"><template preserve-content="">
+import { readFile } from 'node:fs/promises';
+
+async function getExpectedHeading() {
+  const json = await readFile('./expected.json', 'utf8');
+  return JSON.parse(json).heading;
+}
+
+export default {
+  url: 'https://github.com',
+  async playwright({ context }) {
+    await context.exposeFunction('getExpectedHeading', getExpectedHeading);
+  },
+};</template></code-sample>
+</figure>
+<h2>Call it from the page</h2>
+<p>Save the following as <code>check-heading.js</code>. Playwright returns a promise to the browser, even when the Node.js function returns a value synchronously.</p>
+<figure class="sp-example">
+  <figcaption>check-heading.js</figcaption>
+  <code-sample type="javascript"><template preserve-content="">
+const expected = await window.getExpectedHeading();
+const actual = document.querySelector('h1')?.textContent.replace(/\s+/g, ' ').trim();
+log({ expected, actual, matches: actual === expected });</template></code-sample>
+</figure>
+<p>Run <code>npx @heymp/scratchpad@next run ./check-heading.js</code>. When the GitHub heading matches your fixture, <code>matches</code> is <code>true</code>.</p>
+<p>Pages and frames in this browser context can call the exposed function. This helper reads one specific fixture. For a helper that should be available only on the current page and its frames, register it with <code>page.exposeFunction</code> instead.</p>
+ ]]>
+    </content>
+  </entry>
+</feed>

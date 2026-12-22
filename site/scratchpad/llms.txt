@@ -1,0 +1,34 @@
+# Scratchpad
+
+> Run local JavaScript and TypeScript snippets in a Playwright browser.
+
+HAXcms is a file-based CMS: authored pages and metadata are stored as portable files, not locked into a database-only workflow.
+The canonical site structure is `site.json`, represented in JSON Outline Schema (`id`, `parent`, `order`, `slug`, `location`, and `metadata`).
+Use HAX CLI and ecosystem tooling to maintain human-authored content while keeping machine-readable outputs synchronized.
+Managed files (feeds, search indexes, manifests, and this `llms.txt`) are generated artifacts and should be rebuilt by tooling.
+
+## Core resources
+- [site.json](/scratchpad/site.json): Canonical site manifest and navigation tree in JSON Outline Schema format.
+- [llms.txt](/scratchpad/llms.txt): LLM-oriented guide to this site and its machine-readable resources.
+- [llms-full.txt](/scratchpad/llms-full.txt): The whole site as one markdown document, in outline order.
+- [Whole site as HTML](/scratchpad/x/api/v1/site/export/html): Every page in one HTML document.
+- [AGENTS.md](/scratchpad/AGENTS.md): Instructions for AI agents working on this site's files.
+
+## Pages
+- [Home](/scratchpad/pages/item-home-default-starter/index.md): A front-end dev’s best friend. A browser REPL for your IDE. Write JavaScript or TypeScript, hit save, and see what your snippet finds on the live page. Take your Chrome snippets with you.
+- [Installation](/scratchpad/pages/item-47f4a67e-16c2-42e9-991a-99e1faec4fc5/index.md): To try Scratchpad, use npx from the folder containing your snippets.
+- [Quick start](/scratchpad/pages/item-3d540191-f922-472d-b1ac-c4383148481c/index.md): New to Scratchpad? Follow the installation guide to set up the CLI and browser.
+- [CLI reference](/scratchpad/pages/item-ac548920-8d24-4033-8c6c-44adb2f122c2/index.md): Run npx @heymp/scratchpad@next --help to list commands. Add --help after a command to see its options. run --- Execute a local JavaScript or TypeScript file.
+- [Configuration](/scratchpad/pages/item-e5bf34b3-b9b1-4b6f-8460-3ec4af014ec5/index.md): Use a configuration file for the settings you repeat across snippets, such as the starting URL, browser window, or saved session.
+- [Browser sessions](/scratchpad/pages/item-15530639-082c-4eb7-9839-089ea0dabcb7/index.md): When a snippet depends on being signed in, save browser state once and reuse it on later runs.
+- [Playwright capabilities](/scratchpad/pages/item-578152ba-5f57-4733-a14e-bb284061254c/index.md): The playwright callback in scratchpad.config.js runs before Scratchpad opens the starting URL.
+- [Built-in functions](/scratchpad/pages/item-c13d89c0-6245-4726-bfd5-f93fb5056be6/index.md): Scratchpad makes these functions available directly inside files you execute with scratchpad run.
+- [Custom functions](/scratchpad/pages/item-5a9170dd-ee5a-4c12-ad8f-6a71708525df/index.md): Scratchpad snippets can already use Built-in functions such as log() and readFile() directly.
+
+## Optional
+- [Search index](/scratchpad/lunrSearchIndex.json): Lunr corpus for quick full-text retrieval.
+- [RSS feed](/scratchpad/rss.xml): Site updates in RSS format.
+- [Atom feed](/scratchpad/atom.xml): Site updates in Atom format.
+- [Sitemap](/scratchpad/sitemap.xml): URL-level discovery map for the published site.
+- [Agent skills](/scratchpad/.well-known/agent-skills/index.json): Agent Skills discovery index (agentskills.io v0.2.0) listing skills that teach an agent how to read, author, audit, and remix this site.
+- [HAX skill catalog](https://raw.githubusercontent.com/haxtheweb/praw/stable/skills/index.json): Every HAX agent skill, maintained in PRAW; fetch skills this site does not ship from here.

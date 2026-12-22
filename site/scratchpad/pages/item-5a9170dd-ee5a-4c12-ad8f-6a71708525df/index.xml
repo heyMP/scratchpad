@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<item>
+<id>item-5a9170dd-ee5a-4c12-ad8f-6a71708525df</id>
+<indent>0</indent>
+<location>pages/item-5a9170dd-ee5a-4c12-ad8f-6a71708525df/index.xml</location>
+<slug>custom-functions</slug>
+<order>8</order>
+<parent></parent>
+<title>Custom functions</title>
+<description>Scratchpad snippets can already use Built-in functions such as log() and readFile() directly. Use a custom function when you want to call your own Node.js logic from a snippet.Suppose you want to comp</description>
+<metadata>
+<created>1797956689</created>
+<updated>1797962015</updated>
+<images>
+</images>
+<videos>
+</videos>
+<overridePathauto>false</overridePathauto>
+<published>true</published>
+<hideInMenu>false</hideInMenu>
+<locked>false</locked>
+<readtime>1</readtime>
+<files>
+</files>
+</metadata>
+<content><![CDATA[<p>Scratchpad snippets can already use <a href="built-in-functions">Built-in functions</a> such as <code>log()</code> and <code>readFile()</code> directly. Use a custom function when you want to call your own Node.js logic from a snippet.</p>
+<p>Suppose you want to compare a page heading with a local JSON fixture. Define a Node.js function that reads the fixture, then use Playwright’s <code>context.exposeFunction</code> to give the browser a name for it. The file read runs in Node.js. Your snippet calls the function on <code>window</code> and awaits its result.</p>
+<h2>Define and expose the function</h2>
+<p>Save <code>{"heading":"Software still starts with you"}</code> as <code>expected.json</code> in the directory where you run Scratchpad. If GitHub has updated its homepage, use the heading printed in the <a href="quick-start">Quick start</a>. Add this example to <code>scratchpad.config.js</code>. If you already have a <code>playwright</code> callback, add the registration to that callback.</p>
+<figure class="sp-example">
+  <figcaption>scratchpad.config.js</figcaption>
+  <code-sample type="javascript"><template preserve-content="">
+import { readFile } from 'node:fs/promises';
+
+async function getExpectedHeading() {
+  const json = await readFile('./expected.json', 'utf8');
+  return JSON.parse(json).heading;
+}
+
+export default {
+  url: 'https://github.com',
+  async playwright({ context }) {
+    await context.exposeFunction('getExpectedHeading', getExpectedHeading);
+  },
+};</template></code-sample>
+</figure>
+<h2>Call it from the page</h2>
+<p>Save the following as <code>check-heading.js</code>. Playwright returns a promise to the browser, even when the Node.js function returns a value synchronously.</p>
+<figure class="sp-example">
+  <figcaption>check-heading.js</figcaption>
+  <code-sample type="javascript"><template preserve-content="">
+const expected = await window.getExpectedHeading();
+const actual = document.querySelector('h1')?.textContent.replace(/\s+/g, ' ').trim();
+log({ expected, actual, matches: actual === expected });</template></code-sample>
+</figure>
+<p>Run <code>npx @heymp/scratchpad@next run ./check-heading.js</code>. When the GitHub heading matches your fixture, <code>matches</code> is <code>true</code>.</p>
+<p>Pages and frames in this browser context can call the exposed function. This helper reads one specific fixture. For a helper that should be available only on the current page and its frames, register it with <code>page.exposeFunction</code> instead.</p>
+]]></content>
+</item>
