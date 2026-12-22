@@ -1,0 +1,23 @@
+{
+    "id": "item-3d540191-f922-472d-b1ac-c4383148481c",
+    "indent": 0,
+    "location": "pages/item-3d540191-f922-472d-b1ac-c4383148481c/index.json",
+    "slug": "quick-start",
+    "order": 2,
+    "parent": null,
+    "title": "Quick start",
+    "description": "New to Scratchpad? Follow the installation guide to set up the CLI and browser. Then open a terminal in the directory where you want to save your first snippet.Create a TypeScript snippetSave these tw",
+    "metadata": {
+        "created": 1797686079,
+        "updated": 1797965450,
+        "images": [],
+        "videos": [],
+        "overridePathauto": false,
+        "published": true,
+        "hideInMenu": false,
+        "locked": false,
+        "readtime": 1,
+        "files": []
+    },
+    "content": "<p>New to Scratchpad? Follow the <a href=\"installation\">installation guide</a> to set up the CLI and browser. Then open a terminal in the directory where you want to save your first snippet.</p>\n<h2>Create a TypeScript snippet</h2><p>Save these two lines as <code>heading.ts</code>.</p>\n<figure class=\"sp-example\">\n  <figcaption>heading.ts</figcaption>\n  <code-sample type=\"typescript\"><template preserve-content=\"\">\nconst heading = document.querySelector&lt;HTMLHeadingElement&gt;('h1');\nlog(heading?.textContent?.replace(/\\s+/g, ' ').trim());</template></code-sample>\n</figure>\n<h2>Run it on a page</h2><figure class=\"sp-example\">\n  <figcaption>Terminal</figcaption>\n  <pre><code>npx @heymp/scratchpad@next run ./heading.ts --url https://github.com</code></pre>\n</figure>\n<p>Scratchpad opens GitHub and prints the page’s main heading in the terminal. The <code>log()</code> helper also sends the value to the browser console.</p>\n<h2>Change the file and save</h2><p>Replace the last line with <code>log(document.location.hostname);</code> and save. Look for <code>github.com</code> in the same terminal. Press Control+C to finish.</p>\n<p>Scratchpad bundles the TypeScript file before execution. Keep it in your project to edit and rerun from your IDE.</p>\n<p><a href=\"configuration\">Save the target URL in project configuration</a></p>\n"
+}

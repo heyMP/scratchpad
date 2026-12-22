@@ -1,0 +1,16 @@
+<p>New to Scratchpad? Follow the <a href="installation">installation guide</a> to set up the CLI and browser. Then open a terminal in the directory where you want to save your first snippet.</p>
+<h2>Create a TypeScript snippet</h2><p>Save these two lines as <code>heading.ts</code>.</p>
+<figure class="sp-example">
+  <figcaption>heading.ts</figcaption>
+  <code-sample type="typescript"><template preserve-content="">
+const heading = document.querySelector&lt;HTMLHeadingElement&gt;('h1');
+log(heading?.textContent?.replace(/\s+/g, ' ').trim());</template></code-sample>
+</figure>
+<h2>Run it on a page</h2><figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next run ./heading.ts --url https://github.com</code></pre>
+</figure>
+<p>Scratchpad opens GitHub and prints the page’s main heading in the terminal. The <code>log()</code> helper also sends the value to the browser console.</p>
+<h2>Change the file and save</h2><p>Replace the last line with <code>log(document.location.hostname);</code> and save. Look for <code>github.com</code> in the same terminal. Press Control+C to finish.</p>
+<p>Scratchpad bundles the TypeScript file before execution. Keep it in your project to edit and rerun from your IDE.</p>
+<p><a href="configuration">Save the target URL in project configuration</a></p>

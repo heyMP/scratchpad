@@ -1,0 +1,23 @@
+{
+    "id": "item-578152ba-5f57-4733-a14e-bb284061254c",
+    "indent": 0,
+    "location": "pages/item-578152ba-5f57-4733-a14e-bb284061254c/index.json",
+    "slug": "playwright-capabilities",
+    "order": 6,
+    "parent": null,
+    "title": "Playwright capabilities",
+    "description": "The playwright callback in scratchpad.config.js runs before Scratchpad opens the starting URL. Use it to intercept a request and control what the browser receives.Preview local changes against product",
+    "metadata": {
+        "created": 1797689155,
+        "updated": 1797965789,
+        "images": [],
+        "videos": [],
+        "overridePathauto": false,
+        "published": true,
+        "hideInMenu": false,
+        "locked": false,
+        "readtime": 2,
+        "files": []
+    },
+    "content": "<p>The <code>playwright</code> callback in <code>scratchpad.config.js</code> runs before Scratchpad opens the starting URL. Use it to intercept a request and control what the browser receives.</p>\n<h2 id=\"preview-local-changes\">Preview local changes against production</h2>\n<p>Use <code>rerouteUrl</code> to try a local stylesheet in the context of a production page. People visiting the site still get the deployed stylesheet. Only the Scratchpad browser receives your local copy.</p>\n<h3>Choose the asset to replace</h3>\n<p>Open <code>https://github.com/features</code> in Chrome DevTools, select <strong>Network</strong>, and reload. Select the stylesheet you want to change and copy its full <strong>Request URL</strong>, including any query string. Save a copy of its contents as <code>preview/site.css</code> in your project. Scratchpad serves the entire file, so start with the deployed CSS or your full local build.</p>\n<h3>Map the request to your file</h3>\n<p>In the project directory, run <code>npm install --save-dev @heymp/scratchpad@next</code> so your configuration can import the helper. Add the following to <code>scratchpad.config.js</code>. Replace <code>url</code> with the page you are previewing and <code>target</code> with the stylesheet URL you copied.</p>\n<figure class=\"sp-example\">\n  <figcaption>scratchpad.config.js</figcaption>\n  <code-sample type=\"javascript\"><template preserve-content=\"\">\nimport { defineConfig, rerouteUrl } from '@heymp/scratchpad';\n\nexport default defineConfig({\n  url: 'https://github.com/features',\n  headless: false,\n  devtools: true,\n  async playwright({ page }) {\n    await rerouteUrl(page, {\n      type: 'path',\n      target: 'https://github.githubassets.com/assets/REPLACE-WITH-STYLESHEET.css',\n      source: './preview/site.css',\n    });\n  },\n});</template></code-sample>\n</figure>\n<h3>Run the preview and verify a change</h3>\n<p>Run <code>npx scratchpad run</code> from the project directory. When the page requests the stylesheet, the terminal prints <code>Reroute url:</code> followed by the target and local path. Append this temporary rule to <code>preview/site.css</code> and save.</p>\n<figure class=\"sp-example\">\n  <figcaption>preview/site.css</figcaption>\n  <code-sample type=\"css\"><template preserve-content=\"\">\nbody { outline: 6px solid rebeccapurple; outline-offset: -6px; }</template></code-sample>\n</figure>\n<p>Scratchpad reloads the page when the file changes. Look for the purple outline, then remove the rule and continue editing. If the reroute message is missing, compare <code>target</code> with the actual request in Network. If Scratchpad reports that it could not read the file, check that <code>source</code> points to a nonempty file relative to the directory where you ran the command.</p>\n\n<h2 id=\"expose-node-functions\">Call a custom Node.js function from a browser snippet</h2>\n<p>See <a href=\"custom-functions\">Custom functions</a> for a worked example that reads a local JSON file from a browser snippet. Scratchpad also provides <a href=\"built-in-functions\">Built-in functions</a> for common tasks such as logging and reading local files.</p>\n"
+}

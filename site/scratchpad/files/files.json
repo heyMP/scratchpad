@@ -1,0 +1,46 @@
+{
+    "schema": "HAXCMS-FILE-SCHEMA-V1",
+    "site": "",
+    "generated": 1797965451,
+    "data": {
+        "path": "files",
+        "files": [
+            {
+                "uuid": "a058226e-f439-d5dd-53b5-d27de648232d",
+                "path": "files/unregisteredDuring.jpg",
+                "name": "unregisteredDuring.jpg",
+                "mimetype": "image/jpeg",
+                "size": 94557,
+                "dateCreated": 1797780263,
+                "fullUrl": "/files/unregisteredDuring.jpg?t=1797780263",
+                "url": "files/unregisteredDuring.jpg",
+                "width": 1265,
+                "height": 1283
+            },
+            {
+                "uuid": "b1b5748d-3b00-c5d2-0464-95ecc177fe22",
+                "path": "files/20260323_142520-(1).jpg",
+                "name": "20260323_142520-(1).jpg",
+                "mimetype": "image/jpeg",
+                "size": 2863858,
+                "dateCreated": 1797780278,
+                "fullUrl": "/files/20260323_142520-(1).jpg?t=1797780278",
+                "url": "files/20260323_142520-(1).jpg",
+                "width": 4000,
+                "height": 3000
+            },
+            {
+                "uuid": "27156dc7-6f1e-f733-2110-fd2d67f68196",
+                "path": "files/homepage-preview.zip",
+                "name": "homepage-preview.zip",
+                "mimetype": "application/zip",
+                "size": 778,
+                "dateCreated": 1797965432,
+                "fullUrl": "/files/homepage-preview.zip?t=1797965432",
+                "url": "files/homepage-preview.zip",
+                "width": 0,
+                "height": 0
+            }
+        ]
+    }
+}

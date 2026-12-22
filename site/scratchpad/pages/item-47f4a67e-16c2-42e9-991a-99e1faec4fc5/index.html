@@ -1,0 +1,28 @@
+<p>To try Scratchpad, use <code>npx</code> from the folder containing your snippets. To share Scratchpad with a project or import its helpers in a config file, install it as a development dependency.</p>
+<h2>Check Node.js and npm</h2>
+<p>Use Node.js 20.19 or newer with npm. If either command below is missing, <a href="https://nodejs.org/en/download">install Node.js</a>, open a new terminal, and check again.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>node --version
+npm --version</code></pre>
+</figure>
+<h2>Try Scratchpad with npx</h2>
+<p>Run the following command in your terminal. The <code>next</code> tag selects Scratchpad’s development release. If npm asks to install the package, confirm to continue. The printed version confirms the CLI is ready.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx @heymp/scratchpad@next --version</code></pre>
+</figure>
+<h2>Install in a project</h2>
+<p>From the folder containing your <code>package.json</code>, install the package and check the local CLI. If you are starting in an empty folder, run <code>npm init -y</code> first.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npm install --save-dev @heymp/scratchpad@next
+npx scratchpad --version</code></pre>
+</figure>
+<h2>Set up the browser</h2>
+<p>The first time you run a snippet, Scratchpad tries your installed Google Chrome, then looks for Playwright Chromium. If neither is available, accept the download prompt to install the matching Chromium build. For a project installation, you can also download it ahead of time.</p>
+<figure class="sp-example">
+  <figcaption>Terminal</figcaption>
+  <pre><code>npx playwright install chromium</code></pre>
+</figure>
+<p><a href="quick-start">Run your first snippet</a> to open a page, read its heading, and see the result in your terminal.</p>

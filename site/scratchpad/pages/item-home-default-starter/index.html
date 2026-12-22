@@ -1,0 +1,147 @@
+<section class="sp-hero">
+  <div class="sp-intro">
+    <h1>A front-end dev’s <em>best friend.</em></h1>
+    <p class="sp-lead">A browser REPL for your IDE. Write JavaScript or TypeScript, hit save, and see what your snippet finds on the live page.</p>
+    <p>Take your Chrome snippets with you. Keep them in your repo and share them with your team.</p>
+    <a class="sp-action" href="quick-start">Run your first snippet</a>
+  </div>
+  <div class="sp-transcript">
+    <fieldset class="sp-switcher">
+      <legend>Choose a snippet</legend>
+      <label><input type="radio" name="sp-snippet" value="scrape" checked=""> <span>Scrape titles</span></label>
+      <label><input type="radio" name="sp-snippet" value="inspect"> <span>Inspect a link</span></label>
+      <label><input type="radio" name="sp-snippet" value="export"> <span>Save to disk</span></label>
+      <label><input type="radio" name="sp-snippet" value="timer"> <span>Log over time</span></label>
+      <label><input type="radio" name="sp-snippet" value="session"> <span>Reuse a session</span></label>
+    </fieldset>
+    <div class="sp-panels">
+      <section class="sp-panel sp-scrape">
+    <h2>Scrape this page’s guide titles</h2>
+    <figure class="sp-example">
+      <figcaption>guides.js</figcaption>
+      <pre tabindex="0"><code><span class="sp-keyword">const</span> guides = document.querySelectorAll(
+  <span class="sp-string">'.sp-cards h3'</span>
+);
+<span class="sp-keyword">for</span> (<span class="sp-keyword">const</span> guide <span class="sp-keyword">of</span> guides) {
+  log(guide.textContent.trim());
+}</code></pre>
+    </figure>
+    <figure class="sp-example sp-output">
+      <figcaption>Terminal output</figcaption>
+      <pre><code>Installation
+CLI reference
+Built-in functions
+Configuration
+Playwright capabilities
+Browser sessions</code></pre>
+    </figure>
+      </section>
+      <section class="sp-panel sp-inspect">
+        <h2>Inspect the quick-start link with TypeScript</h2>
+        <figure class="sp-example">
+          <figcaption>inspect.ts</figcaption>
+          <pre tabindex="0"><code><span class="sp-keyword">const</span> link =
+  document.querySelector&lt;HTMLAnchorElement&gt;(
+    <span class="sp-string">'.sp-action'</span>
+  );
+log(link?.getAttribute(<span class="sp-string">'href'</span>));</code></pre>
+        </figure>
+        <figure class="sp-example sp-output">
+          <figcaption>Terminal output</figcaption>
+          <pre><code>quick-start</code></pre>
+        </figure>
+      </section>
+      <section class="sp-panel sp-export">
+        <h2>Save the page headline to a local file</h2>
+        <figure class="sp-example">
+          <figcaption>headline.js</figcaption>
+          <pre tabindex="0"><code><span class="sp-keyword">const</span> headline =
+  document.querySelector(<span class="sp-string">'.sp-intro h1'</span>);
+<span class="sp-keyword">await</span> writeFile(
+  <span class="sp-string">'headline.txt'</span>, headline.textContent.trim()
+);
+log(<span class="sp-keyword">await</span> readFile(<span class="sp-string">'headline.txt'</span>, <span class="sp-string">'utf8'</span>));</code></pre>
+        </figure>
+        <figure class="sp-example sp-output">
+          <figcaption>Terminal output</figcaption>
+          <pre><code>A front-end dev’s best friend.</code></pre>
+        </figure>
+      </section>
+      <section class="sp-panel sp-timer">
+        <h2>Log a countdown with setTimeout</h2>
+        <figure class="sp-example">
+          <figcaption>countdown.js</figcaption>
+          <pre tabindex="0"><code>log(<span class="sp-string">'Ready'</span>);
+setTimeout(() =&gt; log(<span class="sp-string">'Set'</span>), 1000);
+setTimeout(() =&gt; log(<span class="sp-string">'Go!'</span>), 2000);</code></pre>
+        </figure>
+        <figure class="sp-example sp-output">
+          <figcaption>Live terminal output</figcaption>
+          <pre><code role="log" aria-live="polite"></code></pre>
+        </figure>
+      </section>
+      <section class="sp-panel sp-session">
+        <h2>Read a repository’s star count</h2>
+        <figure class="sp-example">
+          <figcaption>Terminal · save a session named work</figcaption>
+          <pre tabindex="0"><code>npx @heymp/scratchpad@next session login --name work
+<span class="sp-string"># Sign in to GitHub in the browser, then close the tab.</span></code></pre>
+        </figure>
+        <figure class="sp-example">
+          <figcaption>stars.js</figcaption>
+          <pre tabindex="0"><code><span class="sp-keyword">const</span> star = <span class="sp-string">'[data-telemetry-action="repo.header.toggle_star"]'</span>;
+<span class="sp-keyword">const</span> count = <span class="sp-string">'[data-component="CounterLabel"]'</span>;
+<span class="sp-keyword">const</span> stars = document.querySelector(`${star} ${count}`);
+log(`This repo has ${stars.textContent.trim()} ⭐`);</code></pre>
+        </figure>
+        <figure class="sp-example">
+          <figcaption>Terminal · reuse the saved session</figcaption>
+          <pre tabindex="0"><code>npx @heymp/scratchpad@next run ./stars.js \
+  --session work \
+  --url https://github.com/heyMP/scratchpad</code></pre>
+        </figure>
+        <figure class="sp-example sp-output">
+          <figcaption>Example terminal output</figcaption>
+          <pre><code>This repo has 3 ⭐</code></pre>
+        </figure>
+      </section>
+    </div>
+  </div>
+</section>
+<section class="sp-guides">
+  <h2>More snippets to try</h2>
+  <div class="sp-recipes">
+    <div><h3>Find images missing alt text</h3>
+      <p>Use a typed DOM query to print the image URLs from the page you’re inspecting.</p>
+      <figure class="sp-example"><figcaption>check-images.ts</figcaption><pre tabindex="0"><code><span class="sp-keyword">const</span> images =
+  document.querySelectorAll&lt;HTMLImageElement&gt;(
+    <span class="sp-string">'img:not([alt])'</span>
+  );
+<span class="sp-keyword">for</span> (<span class="sp-keyword">const</span> image <span class="sp-keyword">of</span> images) {
+  log(image.currentSrc || image.src);
+}</code></pre></figure>
+    </div>
+    <div><h3>Try a local style on a live page</h3>
+      <p>Edit a stylesheet in your IDE. Run this snippet to apply it in your Scratchpad browser.</p>
+      <figure class="sp-example"><figcaption>preview.js</figcaption><pre tabindex="0"><code><span class="sp-keyword">const</span> css = <span class="sp-keyword">await</span> readFile(
+  <span class="sp-string">'./preview.css'</span>, <span class="sp-string">'utf8'</span>
+);
+<span class="sp-keyword">const</span> style =
+  document.createElement(<span class="sp-string">'style'</span>);
+style.textContent = css;
+document.head.append(style);</code></pre></figure>
+      <a href="playwright-capabilities#preview-local-changes">Replace a deployed stylesheet on request</a>
+    </div>
+  </div>
+</section>
+<section class="sp-guides">
+  <h2>Inside the docs</h2>
+  <div class="sp-cards">
+    <a href="installation"><h3>Installation</h3><p>Get the CLI, set up your browser, and check your installation.</p></a>
+    <a href="cli-reference"><h3>CLI reference</h3><p>Run a file, clone a snippet, or generate a config from your terminal.</p></a>
+    <a href="built-in-functions"><h3>Built-in functions</h3><p>Print values from the browser and read or write local files from a snippet.</p></a>
+    <a href="configuration"><h3>Configuration</h3><p>Set a starting URL, open DevTools, and tune your Playwright browser.</p></a>
+    <a href="playwright-capabilities"><h3>Playwright capabilities</h3><p>Intercept a production request and preview a local change in your browser.</p></a>
+    <a href="browser-sessions"><h3>Browser sessions</h3><p>Save a sign-in and reuse it the next time you run a snippet.</p></a>
+  </div>
+</section>

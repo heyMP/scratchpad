@@ -1,0 +1,17 @@
+{
+  "name": "scratchpad",
+  "version": "0.0.0",
+  "description": "Run local JavaScript and TypeScript snippets in a Playwright browser.",
+  "main": "index.html",
+  "license": "Apache-2.0",
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "start": "npm run serve",
+    "ghpages:build": "rm -f index.html && mv ghpages.html index.html && rm -f build && rm -f wc-registry.json",
+    "serve": "npx @haxtheweb/haxcms-nodejs",
+    "dev": "NODE_ENV=development npm run serve"
+  }
+}

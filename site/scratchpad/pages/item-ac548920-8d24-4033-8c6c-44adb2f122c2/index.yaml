@@ -1,0 +1,20 @@
+id: item-ac548920-8d24-4033-8c6c-44adb2f122c2
+indent: 0
+location: pages/item-ac548920-8d24-4033-8c6c-44adb2f122c2/index.yaml
+slug: cli-reference
+order: 3
+parent: null
+title: CLI reference
+description: "Run npx @heymp/scratchpad@next --help to list commands. Add --help after a command to see its options.runExecute a local JavaScript or TypeScript file. Open DevTools to inspect the DOM alongside your "
+metadata:
+  created: 1797686079
+  updated: 1797964453
+  images: []
+  videos: []
+  overridePathauto: false
+  published: true
+  hideInMenu: false
+  locked: false
+  readtime: 1
+  files: []
+content: "<p>Run <code>npx @heymp/scratchpad@next --help</code> to list commands. Add <code>--help</code> after a command to see its options.</p>\n<h2>run</h2><p>Execute a local JavaScript or TypeScript file. Open DevTools to inspect the DOM alongside your snippet.</p>\n<figure class=\"sp-example\">\n  <figcaption>Terminal</figcaption>\n  <pre><code>npx @heymp/scratchpad@next run ./heading.js --url https://github.com --devtools</code></pre>\n</figure>\n<ul><li><code>--headless</code> runs without a visible window.</li><li><code>--ts-write</code> writes the compiled JavaScript beside a TypeScript file.</li><li><code>--debug-port 9333</code> enables remote debugging on a chosen port.</li><li><code>--session work</code> restores a named browser session.</li></ul>\n<h2>generate</h2><p>Create an example configuration in your current directory.</p><figure class=\"sp-example\">\n  <figcaption>Terminal</figcaption>\n  <pre><code>npx @heymp/scratchpad@next generate config</code></pre>\n</figure>\n<h2>clone</h2>\n<p>Download <a href=\"https://github.com/\">the GitHub homepage</a> and preview a local edit at the same URL.</p>\n<p>Save this <code>scratchpad.config.js</code> in your working directory. Both commands use <code>rerouteDir</code> for the local copy.</p>\n<figure class=\"sp-example\">\n  <figcaption>scratchpad.config.js</figcaption>\n  <code-sample type=\"javascript\"><template preserve-content=\"\">\nexport default {\n  url: 'https://github.com/',\n  headless: false,\n  rerouteDir: './preview',\n};</template></code-sample>\n</figure>\n<p>Run <code>clone</code> from the same directory.</p>\n<figure class=\"sp-example\">\n  <figcaption>Terminal</figcaption>\n  <pre><code>npx @heymp/scratchpad@next clone https://github.com/</code></pre>\n</figure>\n<p>Open <code>preview/index.html</code>, change the main heading to <code>My local GitHub preview</code>, and save. Then start Scratchpad.</p>\n<figure class=\"sp-example\">\n  <figcaption>Terminal</figcaption>\n  <pre><code>npx @heymp/scratchpad@next run</code></pre>\n</figure>\n<p>The Scratchpad browser opens <code>https://github.com/</code> with your edited heading. Save another edit to <code>preview/index.html</code> to see the page reload.</p>\n<h2>session</h2><p>Use <code>login</code>, <code>list</code>, <code>rename</code> and <code>delete</code> to manage saved browser state. <a href=\"browser-sessions\">Follow the session guide</a>.</p>\n"

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Single Page Apps for GitHub Pages</title>
+    <script type="text/javascript">
+      // Single Page Apps for GitHub Pages
+      // https://github.com/rafrex/spa-github-pages
+      // Copyright (c) 2016 Rafael Pedicini, licensed under the MIT License
+      // ----------------------------------------------------------------------
+      // This script takes the current url and converts the path and query
+      // string into just a query string, and then redirects the browser
+      // to the new url with only a query string and hash fragment,
+      // e.g. http://www.foo.tld/one/two?a=b&c=d#qwe, becomes
+      // http://www.foo.tld/?p=/one/two&q=a=b~and~c=d#qwe
+      // Note: this 404.html file must be at least 512 bytes for it to work
+      // with Internet Explorer (it is currently > 512 bytes)
+
+      // If you're creating a Project Pages site and NOT using a custom domain,
+      // then set segmentCount to 1 (enterprise users may need to set it to > 1).
+      // This way the code will only replace the route part of the path, and not
+      // the real directory in which the app resides, for example:
+      // https://username.github.io/repo-name/one/two?a=b&c=d#qwe becomes
+      // https://username.github.io/repo-name/?p=/one/two&q=a=b~and~c=d#qwe
+      // Otherwise, leave segmentCount as 0.
+      var segmentCount = 0;
+      // account for top level sub-domain on github vs 1 level folder in
+      // (GitLab Pages and Codeberg Pages project sites work the same way).
+      // this has issues w/ org.github.io/dir/project but will resolve org.github.io from /project
+      // this will still choke on org/github.io/project/post/deeper/nesting so a build routine would help
+      if (/(^|\.)(github\.io|gitlab\.io|codeberg\.page)$/.test(window.location.hostname) && window.location.pathname.split('/').length > 2) {
+        segmentCount = 1;
+      }
+      var l = window.location;
+      // send the visitor to the site's folder (root, ending in "/") with the
+      // rest of the address as the route
+      function goTo(root) {
+        l.replace(
+          l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+          root + '?p=/' +
+          l.pathname.substring(root.length).replace(/&/g, '~and~') +
+          (l.search ? '&q=' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+          l.hash
+        );
+      }
+      // haxtheweb/issues#3427: a static export that knows where the site
+      // lives names its folder ("/dept/handbook/") in a haxcms-base-path meta
+      var meta = document.querySelector('meta[name="haxcms-base-path"]');
+      var known = meta ? String(meta.getAttribute('content') || '').trim() : '';
+      if (/^\/(?!\/)([^'"<>\s\\]*\/)?$/.test(known) && l.pathname.indexOf(known) === 0) {
+        goTo(known);
+      }
+      else if (segmentCount > 0 || /(^|\.)(github\.io|gitlab\.io|codeberg\.page)$/.test(window.location.hostname)) {
+        goTo(l.pathname.split('/').slice(0, 1 + segmentCount).join('/') + '/');
+      }
+      else {
+        // any other host: the site is in the nearest folder above this
+        // address that has a site.json. Only a missing address pays for
+        // these requests, one per folder at most; a host that answers every
+        // address with a page (not JSON) never matches, and nothing found
+        // keeps the old answer, the host's root.
+        var folders = [];
+        var parts = l.pathname.split('/');
+        for (var i = parts.length - 1; i > 0 && folders.length < 12; i--) {
+          folders.push(parts.slice(0, i).join('/') + '/');
+        }
+        var isSite = function (folder, method) {
+          return fetch(folder + 'site.json', { method: method, cache: 'no-store', credentials: 'same-origin' }).then(function (r) {
+            if (method === 'HEAD' && (r.status === 405 || r.status === 501)) {
+              return isSite(folder, 'GET');
+            }
+            return r.ok && /json/i.test(r.headers.get('content-type') || '');
+          });
+        };
+        var next = function (index) {
+          if (index >= folders.length || typeof fetch !== 'function') {
+            goTo('/');
+            return;
+          }
+          isSite(folders[index], 'HEAD').then(function (found) {
+            if (found) {
+              goTo(folders[index]);
+            }
+            else {
+              next(index + 1);
+            }
+          }, function () {
+            next(index + 1);
+          });
+        };
+        next(0);
+      }
+    </script>
+  </head>
+  <body>
+  </body>
+</html>
