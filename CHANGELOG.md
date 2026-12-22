@@ -1,5 +1,16 @@
 # @heymp/scratchpad
 
+## 1.0.0-next.26
+
+### Minor Changes
+
+- ed7ddc2: Scratchpad now tries installed Google Chrome first for runs and logins, with Playwright Chromium as a fallback when Chrome is unavailable. Use `run --pick-browser` to choose Google Chrome, a configured browser, cached Chromium builds, or detected installations of Chrome Canary, Playwright Firefox, and Playwright WebKit.
+- 9a75bc2: Add `--pick-browser` flag to the `run` command that lets you choose from installed Chromium versions. When the expected Chromium is missing, scratchpad now auto-selects the newest available build and displays browser info using @clack/prompts note and log helpers.
+
+### Patch Changes
+
+- a42d670: Fix TypeScript errors caused by @clack/prompts 1.8.0 returning `T | symbol` from prompt functions. Added explicit return type annotations and type casts after `isCancel` guards in utils.ts and login.ts.
+
 ## 1.0.0-next.25
 
 ### Patch Changes
