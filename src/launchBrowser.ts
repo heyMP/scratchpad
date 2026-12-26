@@ -80,7 +80,11 @@ export function launchBrowserChoice(choice: BrowserChoice, commonOptions: Launch
   return playwright.chromium.launch({ ...commonOptions, ...choice });
 }
 
-export async function launchBrowserWithRecovery(launchOptions: LaunchOptions, pickBrowser?: boolean) {
+export async function launchBrowserWithRecovery(
+  launchOptions: LaunchOptions,
+  pickBrowser?: boolean,
+  report = (label: string) => log.info(`Browser: ${label}`),
+) {
   if (pickBrowser) {
     if (!process.stdin.isTTY || !process.stdout.isTTY) {
       throw new Error('--pick-browser requires an interactive terminal.');
@@ -103,7 +107,7 @@ export async function launchBrowserWithRecovery(launchOptions: LaunchOptions, pi
 
   try {
     const browser = await playwright.chromium.launch({ ...launchOptions, channel: 'chrome' });
-    log.info(`Browser: Google Chrome ${browser.version()}`);
+    report(`Google Chrome ${browser.version()}`);
     return browser;
   } catch (chromeError) {
     if (!(chromeError instanceof Error) ||
@@ -114,7 +118,7 @@ export async function launchBrowserWithRecovery(launchOptions: LaunchOptions, pi
 
   try {
     const browser = await playwright.chromium.launch(launchOptions);
-    log.info(`Browser: ${getBuildFromPath(playwright.chromium.executablePath())}`);
+    report(getBuildFromPath(playwright.chromium.executablePath()));
     return browser;
   } catch (error) {
     if (!(error instanceof Error) || !error.message.includes('Executable doesn\'t exist')) {
@@ -156,7 +160,7 @@ export async function launchBrowserWithRecovery(launchOptions: LaunchOptions, pi
     const cli = join(dirname(require.resolve('playwright/package.json')), 'cli.js');
     execFileSync(process.execPath, [cli, 'install', 'chromium'], { stdio: 'inherit' });
     const browser = await playwright.chromium.launch(launchOptions);
-    log.info(`Browser: ${getBuildFromPath(playwright.chromium.executablePath())}`);
+    report(getBuildFromPath(playwright.chromium.executablePath()));
     return browser;
   }
 }

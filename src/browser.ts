@@ -1,6 +1,7 @@
-import type { Browser, BrowserContext, LaunchOptions } from 'playwright';
+import type { Browser, BrowserContext, JSHandle, LaunchOptions } from 'playwright';
+import { ActionBar, createActions } from './actions.js';
 import util from 'node:util';
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import fs from 'node:fs/promises';
 import type { Processor, ProcessorOpts } from './Processor.js';
 import { getSession, saveSessionFromContext } from './login.js';
@@ -59,7 +60,7 @@ function restoreStdin() {
   }
 }
 
-function setupKeypressListener(context: BrowserContext, browser: Browser) {
+function setupKeypressListener(context: BrowserContext, browser: Browser, bar: ActionBar) {
   if (!process.stdin.isTTY) {
     return;
   }
@@ -67,6 +68,9 @@ function setupKeypressListener(context: BrowserContext, browser: Browser) {
   let saving = false;
 
   const cleanup = () => {
+    process.stdout.off('resize', bar.draw);
+    process.stdin.off('data', onKey);
+    bar.pause(true);
     restoreStdin();
   };
 
@@ -74,18 +78,19 @@ function setupKeypressListener(context: BrowserContext, browser: Browser) {
 
   process.stdin.setRawMode(true);
   process.stdin.resume();
-  console.log('Press \'s\' to save session');
 
-  process.stdin.on('data', async (key) => {
+  process.stdout.on('resize', bar.draw);
+  process.stdin.on('data', onKey);
+  async function onKey(key: Buffer) {
     if (key[0] === 3) {
       cleanup();
       await browser.close();
       process.exit(0);
     }
 
-    if (key.toString() !== 's' || saving) {
-      return;
-    }
+    if (saving) return;
+    if (key.toString() !== 's') return bar.key(key.toString());
+    bar.pause(true);
 
     saving = true;
     process.stdin.setRawMode(false);
@@ -99,12 +104,13 @@ function setupKeypressListener(context: BrowserContext, browser: Browser) {
       }
     } finally {
       saving = false;
+      bar.pause(false);
       if (process.stdin.isTTY) {
         process.stdin.setRawMode(true);
         process.stdin.resume();
       }
     }
-  });
+  }
 }
 
 export async function browser(processor: Processor) {
@@ -118,9 +124,11 @@ export async function browser(processor: Processor) {
   }
 
   // Launch the browser (with recovery if Chromium is not installed)
+  let browserLabel = '';
   const browser = await launchBrowserWithRecovery(
     buildLaunchOptions(processor.opts, debugPort),
     processor.opts.pickBrowser,
+    process.stdin.isTTY && process.stdout.isTTY ? label => { browserLabel = label; } : undefined,
   );
   const context = await browser.newContext({
     storageState: processor.opts.session ? await getSession(processor.opts.session) : undefined,
@@ -144,6 +152,18 @@ export async function browser(processor: Processor) {
     await rerouteLocal(page, processor.opts.rerouteDir);
   }
 
+  let run = 0;
+  let registry: JSHandle<ReturnType<typeof createActions>> | undefined;
+  const bar = new ActionBar(basename(processor.opts.file ?? ''), id =>
+    registry!.evaluate((actions, id) => actions.trigger(id), id));
+  bar.browserLabel = browserLabel || `${browser.browserType().name()} ${browser.version()}`;
+  await page.exposeBinding('__scratchpadActions', ({ frame }, generation, entries) => {
+    if (frame === page.mainFrame() && generation === run && Array.isArray(entries)
+      && entries.every(item => item && typeof item.label === 'string' && Number.isInteger(item.id))) {
+      bar.update(entries);
+    }
+  });
+
   // Exposed functions
   await context.exposeFunction('writeFile', writeFile);
   await context.exposeFunction('appendFile', appendFile);
@@ -153,6 +173,7 @@ export async function browser(processor: Processor) {
   });
   await context.exposeFunction('clear', () => {
     console.clear();
+    bar.draw();
     page.evaluate(() => {
       console.clear()
     });
@@ -169,7 +190,12 @@ export async function browser(processor: Processor) {
   }
 
   async function execute() {
-    page.evaluate(async (func) => {
+    const generation = run = bar.reset();
+    await registry?.dispose();
+    const current = await page.evaluateHandle(createActions, generation);
+    if (generation !== run) return current.dispose();
+    registry = current;
+    await current.evaluate(({ action }, func) => {
       function log(...value: any[]) {
         setTimeout(() => {
           console.log(...value);
@@ -238,8 +264,8 @@ export async function browser(processor: Processor) {
   }
 
   // Evaluate JavaScript
-  processor.addEventListener('change', execute);
+  processor.addEventListener('change', () => execute().catch(console.error));
   processor.start();
-  setupKeypressListener(context, browser);
+  setupKeypressListener(context, browser, bar);
 }
 

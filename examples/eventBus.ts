@@ -1,6 +1,4 @@
 /// <reference path="../types.d.ts" />
-clear();
-
 class EventBusMessage extends Event {
   constructor(public data: any) {
     super('message');
@@ -31,6 +29,7 @@ setInterval(() => {
 
 let i = 0;
 for await (const message of eventBusGenerator()) {
+  await action('next');
   if (i > 5) break;
   i++;
   log(message);

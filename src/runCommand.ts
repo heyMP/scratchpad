@@ -53,6 +53,7 @@ export const runCommand = new Command('run')
   .option('--debug-port <port>', 'remote debugging port (implies --debug)')
   .option('--pick-browser', 'choose a browser interactively, including installed Playwright browsers')
   .action(async (file, options) => {
+    console.clear();
     const config = await getConfig();
     const opts = { ...config, ...options };
     const session = await resolveSessionName(opts['session'], config.session);

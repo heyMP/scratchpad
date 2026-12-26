@@ -401,6 +401,34 @@ log(function hello() { return 'world' });
 log(undefined);
 ```
 
+## Interactive actions
+
+Run `node bin/cli.js run examples/actions.ts --headless` from the repository
+in an interactive terminal. The footer appears below the log on every interactive run, even when the snippet defines no actions.
+
+```js
+let count = 0;
+const remove = action('Increment', () => log(++count));
+
+await action('Continue');
+const choice = await action(['Double', 'Leave as is']);
+if (choice === 'Double') count *= 2;
+remove();
+log(count);
+```
+
+- `action(label, callback)` registers a repeatable action and returns a function
+  that removes it. Async callbacks stay disabled until they settle. Errors
+  appear in the log and you can retry.
+- `await action(label)` pauses the snippet until you choose that action.
+- `await action(labels)` returns the selected label and removes that group.
+
+Press the displayed number, or Enter for a single waiting action. When the
+controls exceed nine items or the terminal width, browse with ← and → and
+press Enter to select. Use `c` to clear output, `?` for help, `s` to save
+the session, and Ctrl+C to quit. Saving the snippet replaces the controls.
+Work already started in the page can still finish.
+
 ## Custom exposed functions
 
 You can provide your own custom exposed functions using the `scratchpad.config.js` file.
